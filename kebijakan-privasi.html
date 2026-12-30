@@ -1,113 +1,525 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Kebijakan Privasi | Under Maintenance</title>
-  <style>
-    :root {
-      --bg: #f6f3ee;
-      --ink: #1d1c17;
-      --muted: #5f5b53;
-      --card: #fffdfa;
-      --line: #d8d2c8;
-      --accent: #101c2e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at top, #efe8db 0%, transparent 45%),
-        var(--bg);
-      color: var(--ink);
-      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-    }
-    main {
-      width: min(720px, 100%);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 40px 28px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(29, 28, 23, 0.06);
-    }
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-    img {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 28px;
-      border: 1px solid var(--line);
-      margin: 8px auto 24px;
-      display: block;
-      background: #eee;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0 auto;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .actions {
-      margin-top: 28px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    a.button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    a.button:hover { transform: translateY(-1px); opacity: 0.92; }
-    .note {
-      margin-top: 24px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .note a { color: var(--ink); }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kebijakan Privasi | WLibra</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config" src="js/config-kebijakan-privasi.js"></script>
+<link rel="stylesheet" href="css/kebijakan-privasi.css"/>
 </head>
-<body>
-  <main>
-    <div class="badge">Under Maintenance</div>
-    <img src="creepercoder.jpeg" alt="Wilbertlabs" />
-    <h1>Sedang dalam perawatan</h1>
-    <p>Halaman ini sedang diperbarui. Sementara itu, kamu bisa melihat project lain di akun GitHub Wilbertlabs.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/wilbertlabs" target="_blank" rel="noopener noreferrer">Lihat GitHub Wilbertlabs</a>
+<body class="bg-background text-on-background">
+
+<!-- ===== NAVBAR ===== -->
+<header class="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E6E6E6]">
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-[#353232] hover:opacity-70 transition-opacity">
+      <span class="material-symbols-outlined text-sm">arrow_back</span>
+      <span class="text-sm font-bold font-body">Kembali ke WLibra</span>
+    </a>
+    <span class="font-headline font-bold text-lg text-[#353232] hidden sm:block">WLibra</span>
+    <span class="text-xs text-slate-400 font-body">Kebijakan Privasi</span>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero-bar py-16 sm:py-24 relative overflow-hidden">
+  <!-- Decorative dots -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);background-size:28px 28px;"></div>
+  <!-- Decorative circle -->
+  <div style="position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(0,107,95,0.15);"></div>
+
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-8 relative z-10">
+    <div class="max-w-2xl">
+      <div class="flex items-center gap-3 mb-6">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;">shield</span>
+        </div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:rgba(255,255,255,0.6);text-transform:uppercase;">Dokumen Resmi</span>
+      </div>
+      <h1 style="font-family:'Newsreader',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;color:white;line-height:1.1;margin-bottom:16px;">
+        Kebijakan<br/>Privasi
+      </h1>
+      <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;max-width:520px;">
+        Kami berkomitmen menjaga privasi dan keamanan data pribadi Anda. Dokumen ini menjelaskan bagaimana WLibra mengumpulkan, menggunakan, dan melindungi informasi Anda.
+      </p>
+      <div class="flex flex-wrap gap-6 mt-8">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:4px;">Berlaku Sejak</div>
+          <div style="font-size:14px;font-weight:700;color:white;">1 Januari 2025</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:4px;">Terakhir Diperbarui</div>
+          <div style="font-size:14px;font-weight:700;color:white;">14 April 2026</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:4px;">Versi</div>
+          <div style="font-size:14px;font-weight:700;color:white;">2.1</div>
+        </div>
+      </div>
     </div>
-    <p class="note">Atau kunjungi langsung: <a href="https://github.com/wilbertlabs" target="_blank" rel="noopener noreferrer">github.com/wilbertlabs</a></p>
+  </div>
+</section>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="max-w-screen-xl mx-auto px-4 sm:px-8 py-12 sm:py-16 flex gap-12 items-start">
+
+  <!-- ===== STICKY TOC (Desktop) ===== -->
+  <aside class="hidden lg:block w-64 flex-shrink-0 sticky top-20">
+    <div style="background:#F6F6F6;border-radius:16px;padding:24px;">
+      <h3 style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#797979;margin-bottom:16px;">Daftar Isi</h3>
+      <nav id="toc-nav" class="flex flex-col gap-1">
+        <a href="#s1" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">1. Informasi yang Kami Kumpulkan</a>
+        <a href="#s2" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">2. Cara Penggunaan Data</a>
+        <a href="#s3" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">3. Berbagi Informasi</a>
+        <a href="#s4" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">4. Keamanan Data</a>
+        <a href="#s5" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">5. Cookie & Pelacakan</a>
+        <a href="#s6" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">6. Hak Pengguna</a>
+        <a href="#s7" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">7. Retensi Data</a>
+        <a href="#s8" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">8. Perubahan Kebijakan</a>
+        <a href="#s9" class="toc-link text-xs font-semibold text-slate-600 py-1.5 px-3 border-l-2 border-transparent hover:border-[#353232] hover:text-[#353232] rounded-r-lg">9. Hubungi Kami</a>
+      </nav>
+    </div>
+
+    <!-- Compliance badge -->
+    <div style="margin-top:16px;background:#353232;border-radius:16px;padding:20px;text-align:center;">
+      <span class="material-symbols-outlined" style="font-size:28px;color:#EB6F2D;display:block;margin-bottom:8px;">verified_user</span>
+      <p style="font-size:11px;font-weight:700;color:white;margin-bottom:4px;">Terlindungi & Aman</p>
+      <p style="font-size:10px;color:rgba(255,255,255,0.5);line-height:1.5;">Data Anda dikelola sesuai standar keamanan digital terkini.</p>
+    </div>
+  </aside>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="flex-1 min-w-0">
+
+    <!-- Intro callout -->
+    <div class="highlight-box p-5 mb-10 section-block">
+      <div class="flex gap-3 items-start">
+        <span class="material-symbols-outlined text-[#EB6F2D] flex-shrink-0 mt-0.5">info</span>
+        <p style="font-size:14px;line-height:1.7;color:#353232;">
+          Dengan menggunakan layanan <strong>WLibra</strong>, Anda menyetujui kebijakan privasi ini. Harap baca dengan saksama untuk memahami bagaimana kami menangani data pribadi Anda. Jika Anda tidak menyetujui kebijakan ini, mohon hentikan penggunaan layanan kami.
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section id="s1" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">1</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Informasi yang Kami Kumpulkan</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:16px;">
+        Dalam rangka memberikan layanan terbaik, kami mengumpulkan beberapa kategori informasi dari pengguna kami:
+      </p>
+      <div style="display:grid;gap:12px;">
+        <div style="background:#f8f3eb;border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">person</span>
+          <div>
+            <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:4px;">Data Identitas</h4>
+            <p style="font-size:13px;line-height:1.7;color:#797979;">Nama lengkap, alamat email, dan kata sandi terenkripsi yang Anda berikan saat pendaftaran.</p>
+          </div>
+        </div>
+        <div style="background:#f8f3eb;border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">menu_book</span>
+          <div>
+            <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:4px;">Data Aktivitas Membaca</h4>
+            <p style="font-size:13px;line-height:1.7;color:#797979;">Buku yang dibaca, progres membaca, koleksi favorit, riwayat pencarian, dan penilaian buku yang Anda berikan.</p>
+          </div>
+        </div>
+        <div style="background:#f8f3eb;border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">devices</span>
+          <div>
+            <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:4px;">Data Teknis Perangkat</h4>
+            <p style="font-size:13px;line-height:1.7;color:#797979;">Jenis perangkat, sistem operasi, browser, alamat IP, dan data diagnostik performa aplikasi secara anonim.</p>
+          </div>
+        </div>
+        <div style="background:#f8f3eb;border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">cookie</span>
+          <div>
+            <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:4px;">Cookie & Data Sesi</h4>
+            <p style="font-size:13px;line-height:1.7;color:#797979;">Data sesi login, preferensi tampilan, dan cookie analitik untuk meningkatkan pengalaman pengguna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 2 -->
+    <section id="s2" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">2</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Cara Penggunaan Data</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:20px;">Data yang kami kumpulkan digunakan secara bertanggung jawab untuk tujuan-tujuan berikut:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">auto_fix_high</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Personalisasi</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Merekomendasikan buku dan konten yang relevan berdasarkan minat dan riwayat bacaan Anda.</p>
+        </div>
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">support_agent</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Layanan Pengguna</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Membantu menyelesaikan masalah teknis, pertanyaan, dan permintaan dukungan yang Anda ajukan.</p>
+        </div>
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">bar_chart</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Peningkatan Layanan</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Menganalisis pola penggunaan secara agregat untuk terus meningkatkan fitur dan performa platform.</p>
+        </div>
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">notifications</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Komunikasi</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Mengirimkan notifikasi penting terkait akun, pembaruan layanan, dan informasi konten baru.</p>
+        </div>
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">security</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Keamanan Platform</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Mendeteksi dan mencegah aktivitas mencurigakan, penyalahgunaan, serta ancaman keamanan siber.</p>
+        </div>
+        <div style="background:#353232;border-radius:16px;padding:20px;color:white;">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#FCEDE5;margin-bottom:12px;display:block;">gavel</span>
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;">Kepatuhan Hukum</h4>
+          <p style="font-size:12px;line-height:1.7;opacity:0.7;">Memenuhi kewajiban hukum dan regulasi yang berlaku di Indonesia sesuai UU ITE dan peraturan terkait.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 3 -->
+    <section id="s3" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">3</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Berbagi Informasi dengan Pihak Ketiga</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:16px;">
+        WLibra <strong>tidak menjual, menyewakan, atau memperdagangkan</strong> data pribadi Anda kepada pihak mana pun. Namun, kami dapat berbagi data dalam situasi terbatas berikut:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="highlight-box p-4">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">engineering</span>
+            <div>
+              <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:3px;">Mitra Teknologi Tepercaya</p>
+              <p style="font-size:13px;line-height:1.7;color:#797979;">Penyedia infrastruktur cloud, layanan analitik, dan sistem pembayaran yang membantu operasional platform kami, dengan perjanjian kerahasiaan yang ketat.</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box p-4">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">account_balance</span>
+            <div>
+              <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:3px;">Kewajiban Hukum</p>
+              <p style="font-size:13px;line-height:1.7;color:#797979;">Apabila diwajibkan oleh hukum, perintah pengadilan, atau otoritas pemerintah yang berwenang di Indonesia.</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box p-4">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;flex-shrink:0;margin-top:2px;">shield_person</span>
+            <div>
+              <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:3px;">Perlindungan Keamanan</p>
+              <p style="font-size:13px;line-height:1.7;color:#797979;">Untuk melindungi keamanan, hak, dan kepentingan WLibra, pengguna kami, atau masyarakat umum dari ancaman serius.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 4 -->
+    <section id="s4" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">4</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Keamanan Data</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:20px;">Kami menerapkan langkah-langkah keamanan berlapis untuk melindungi data Anda:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px;">
+        <div style="text-align:center;padding:24px 16px;background:#f8f3eb;border-radius:16px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#353232;margin-bottom:12px;display:block;">lock</span>
+          <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:6px;">Enkripsi SSL/TLS</h4>
+          <p style="font-size:12px;color:#797979;line-height:1.6;">Seluruh transmisi data dienkripsi menggunakan protokol SSL/TLS 256-bit.</p>
+        </div>
+        <div style="text-align:center;padding:24px 16px;background:#f8f3eb;border-radius:16px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#353232;margin-bottom:12px;display:block;">storage</span>
+          <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:6px;">Enkripsi Database</h4>
+          <p style="font-size:12px;color:#797979;line-height:1.6;">Data sensitif disimpan dengan enkripsi AES-256 di server yang terlindungi.</p>
+        </div>
+        <div style="text-align:center;padding:24px 16px;background:#f8f3eb;border-radius:16px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#353232;margin-bottom:12px;display:block;">verified_user</span>
+          <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:6px;">Autentikasi Aman</h4>
+          <p style="font-size:12px;color:#797979;line-height:1.6;">Dukungan autentikasi dua faktor (2FA) untuk perlindungan akun yang lebih kuat.</p>
+        </div>
+        <div style="text-align:center;padding:24px 16px;background:#f8f3eb;border-radius:16px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#353232;margin-bottom:12px;display:block;">monitor_heart</span>
+          <h4 style="font-size:13px;font-weight:700;color:#353232;margin-bottom:6px;">Pemantauan 24/7</h4>
+          <p style="font-size:12px;color:#797979;line-height:1.6;">Sistem keamanan dipantau sepanjang waktu untuk mendeteksi ancaman secara real-time.</p>
+        </div>
+      </div>
+      <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:12px;padding:16px 20px;display:flex;gap:10px;align-items:flex-start;">
+        <span class="material-symbols-outlined" style="font-size:18px;color:#755b00;flex-shrink:0;margin-top:2px;">warning</span>
+        <p style="font-size:13px;line-height:1.7;color:#4f3d00;">Meski kami menerapkan standar keamanan tinggi, tidak ada sistem yang sepenuhnya kebal terhadap ancaman siber. Kami mendorong pengguna untuk menjaga kerahasiaan kata sandi dan segera melaporkan aktivitas mencurigakan.</p>
+      </div>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 5 -->
+    <section id="s5" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">5</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Cookie & Teknologi Pelacakan</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:16px;">
+        Kami menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda. Berikut adalah jenis cookie yang kami gunakan:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:0;border:1px solid #E6E6E6;border-radius:12px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:0;background:#353232;padding:12px 20px;">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.6);">Jenis Cookie</span>
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.6);">Fungsi</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:0;padding:14px 20px;border-bottom:1px solid #E6E6E6;">
+          <span style="font-size:13px;font-weight:700;color:#353232;">Cookie Esensial</span>
+          <span style="font-size:13px;color:#797979;">Diperlukan untuk fungsi dasar platform seperti sesi login dan keamanan. Tidak dapat dinonaktifkan.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:0;padding:14px 20px;border-bottom:1px solid #E6E6E6;background:#fafaf8;">
+          <span style="font-size:13px;font-weight:700;color:#353232;">Cookie Analitik</span>
+          <span style="font-size:13px;color:#797979;">Membantu kami memahami cara pengguna berinteraksi dengan platform untuk perbaikan layanan. Data bersifat anonim.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:0;padding:14px 20px;border-bottom:1px solid #E6E6E6;">
+          <span style="font-size:13px;font-weight:700;color:#353232;">Cookie Preferensi</span>
+          <span style="font-size:13px;color:#797979;">Menyimpan preferensi Anda seperti ukuran font, tema tampilan, dan bahasa antarmuka.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:0;padding:14px 20px;background:#fafaf8;">
+          <span style="font-size:13px;font-weight:700;color:#353232;">Cookie Fungsional</span>
+          <span style="font-size:13px;color:#797979;">Memungkinkan fitur lanjutan seperti progres membaca tersimpan dan rekomendasi yang dipersonalisasi.</span>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#797979;margin-top:12px;line-height:1.7;">Anda dapat mengelola preferensi cookie melalui pengaturan browser Anda. Menonaktifkan cookie tertentu dapat memengaruhi fungsionalitas platform.</p>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 6 -->
+    <section id="s6" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">6</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Hak-Hak Pengguna</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:20px;">
+        Sebagai pengguna WLibra, Anda memiliki hak-hak berikut atas data pribadi Anda:
+      </p>
+      <div style="display:grid;gap:12px;">
+        <div style="display:flex;gap:12px;align-items:center;padding:16px 20px;background:#f8f3eb;border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#EB6F2D;flex-shrink:0;">visibility</span>
+          <div style="flex:1;">
+            <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:2px;">Hak Akses</p>
+            <p style="font-size:13px;color:#797979;">Meminta salinan data pribadi yang kami miliki tentang Anda kapan saja.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 10px;border-radius:100px;white-space:nowrap;">Tersedia</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:16px 20px;background:#f8f3eb;border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#EB6F2D;flex-shrink:0;">edit</span>
+          <div style="flex:1;">
+            <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:2px;">Hak Koreksi</p>
+            <p style="font-size:13px;color:#797979;">Memperbarui atau memperbaiki data pribadi yang tidak akurat melalui halaman profil.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 10px;border-radius:100px;white-space:nowrap;">Tersedia</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:16px 20px;background:#f8f3eb;border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#EB6F2D;flex-shrink:0;">delete</span>
+          <div style="flex:1;">
+            <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:2px;">Hak Penghapusan</p>
+            <p style="font-size:13px;color:#797979;">Meminta penghapusan data pribadi Anda, dengan pengecualian untuk kewajiban hukum.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 10px;border-radius:100px;white-space:nowrap;">Tersedia</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:16px 20px;background:#f8f3eb;border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#EB6F2D;flex-shrink:0;">block</span>
+          <div style="flex:1;">
+            <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:2px;">Hak Keberatan</p>
+            <p style="font-size:13px;color:#797979;">Menolak pemrosesan data untuk tujuan pemasaran langsung atau analitik tertentu.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 10px;border-radius:100px;white-space:nowrap;">Tersedia</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:16px 20px;background:#f8f3eb;border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#EB6F2D;flex-shrink:0;">download</span>
+          <div style="flex:1;">
+            <p style="font-size:13px;font-weight:700;color:#353232;margin-bottom:2px;">Hak Portabilitas Data</p>
+            <p style="font-size:13px;color:#797979;">Mendapatkan data Anda dalam format terstruktur dan dapat dibaca mesin.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#797979;background:#F6F6F6;padding:4px 10px;border-radius:100px;white-space:nowrap;">Segera Hadir</span>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#797979;margin-top:16px;line-height:1.7;">Untuk menggunakan hak-hak di atas, silakan hubungi kami melalui email <strong style="color:#EB6F2D;">privasi@perpusdigital.id</strong> atau melalui halaman pengaturan akun Anda.</p>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 7 -->
+    <section id="s7" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">7</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Retensi Data</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:16px;">
+        Kami menyimpan data pribadi Anda hanya selama diperlukan untuk tujuan yang dijelaskan dalam kebijakan ini:
+      </p>
+      <div style="display:grid;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#f8f3eb;border-radius:12px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:#353232;">Data akun aktif</span>
+          <span style="font-size:13px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 12px;border-radius:100px;">Selama akun aktif</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#f8f3eb;border-radius:12px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:#353232;">Data setelah penghapusan akun</span>
+          <span style="font-size:13px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 12px;border-radius:100px;">30 hari masa tenggang</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#f8f3eb;border-radius:12px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:#353232;">Log transaksi & pembayaran</span>
+          <span style="font-size:13px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 12px;border-radius:100px;">5 tahun (kewajiban pajak)</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#f8f3eb;border-radius:12px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:#353232;">Data analitik anonim</span>
+          <span style="font-size:13px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 12px;border-radius:100px;">Tidak terbatas</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#f8f3eb;border-radius:12px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13px;font-weight:600;color:#353232;">Log keamanan & audit</span>
+          <span style="font-size:13px;font-weight:700;color:#EB6F2D;background:#e7faf7;padding:4px 12px;border-radius:100px;">1 tahun</span>
+        </div>
+      </div>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 8 -->
+    <section id="s8" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">8</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Perubahan Kebijakan Privasi</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:16px;">
+        WLibra berhak memperbarui kebijakan privasi ini sewaktu-waktu. Apabila terjadi perubahan material, kami akan memberikan notifikasi melalui:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#797979;">
+          <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;">mail</span> Email notifikasi ke alamat terdaftar Anda
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#797979;">
+          <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;">notifications</span> Pengumuman di dashboard dan halaman utama platform
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#797979;">
+          <span class="material-symbols-outlined" style="font-size:18px;color:#EB6F2D;">flag</span> Banner peringatan yang ditampilkan selama minimal 30 hari
+        </div>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;">Penggunaan platform yang berlanjut setelah perubahan kebijakan berlaku merupakan persetujuan Anda atas kebijakan yang diperbarui. Jika Anda tidak menyetujui perubahan tersebut, Anda berhak menghapus akun Anda.</p>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #E6E6E6;margin-bottom:48px;"/>
+
+    <!-- SECTION 9 -->
+    <section id="s9" class="mb-12 section-block">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="section-badge">9</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.6rem;font-weight:800;color:#353232;">Hubungi Kami</h2>
+      </div>
+      <p style="font-size:14px;line-height:1.8;color:#797979;margin-bottom:20px;">
+        Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait kebijakan privasi ini atau data pribadi Anda, jangan ragu untuk menghubungi tim kami:
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <a href="mailto:privasi@perpusdigital.id" style="display:flex;flex-direction:column;gap:10px;background:#353232;border-radius:16px;padding:24px;text-decoration:none;transition:transform 0.2s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+          <span class="material-symbols-outlined" style="font-size:28px;color:#FCEDE5;">mail</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Email Privasi</p>
+            <p style="font-size:13px;font-weight:700;color:white;">privasi@perpusdigital.id</p>
+          </div>
+        </a>
+        <a href="mailto:bantuan@perpusdigital.id" style="display:flex;flex-direction:column;gap:10px;background:#353232;border-radius:16px;padding:24px;text-decoration:none;transition:transform 0.2s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+          <span class="material-symbols-outlined" style="font-size:28px;color:#FCEDE5;">support_agent</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Pusat Bantuan</p>
+            <p style="font-size:13px;font-weight:700;color:white;">bantuan@perpusdigital.id</p>
+          </div>
+        </a>
+        <div style="display:flex;flex-direction:column;gap:10px;background:#353232;border-radius:16px;padding:24px;">
+          <span class="material-symbols-outlined" style="font-size:28px;color:#FCEDE5;">location_on</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Alamat</p>
+            <p style="font-size:13px;font-weight:700;color:white;">Wilbertlabs, Indonesia</p>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#797979;margin-top:16px;line-height:1.7;">Kami berkomitmen merespons setiap permintaan terkait privasi dalam <strong style="color:#353232;">14 hari kerja</strong>.</p>
+    </section>
+
   </main>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="w-full py-10 sm:py-12 bg-[#FFFFFF] border-t border-[#E6E6E6]">
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="space-y-4">
+      <span class="text-lg font-headline font-bold">WLibra</span>
+      <p class="text-xs text-slate-500 leading-relaxed">Ruang baca digital yang hangat. Menyediakan akses tanpa batas ke ribuan literasi pilihan untuk masa depan yang lebih cerdas.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h5 class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Tautan Cepat</h5>
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors">Tentang Kami</a>
+        <a href="#" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors">Pusat Bantuan</a>
+        <a href="kebijakan-privasi.html" class="text-xs uppercase text-[#EB6F2D] font-bold">Kebijakan Privasi</a>
+        <a href="#" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors">Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
+    <div class="flex flex-col justify-between">
+      <div class="flex gap-4">
+        <a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-sm">language</span>
+        </a>
+        <a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-sm">mail</span>
+        </a>
+      </div>
+      <p class="text-xs text-slate-500 mt-8">© 2025 WLibra by Wilbertlabs.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  style="position:fixed;bottom:28px;right:28px;z-index:50;background:#353232;color:white;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(53,50,50,0.25);">
+  <span class="material-symbols-outlined" style="font-size:20px;">arrow_upward</span>
+</button>
+
+<!-- ===== MOBILE TOC BUTTON ===== -->
+<button onclick="document.getElementById('toc-drawer').classList.toggle('open')"
+  class="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-[#F6F6F6] text-[#353232] border-t border-[#E6E6E6] border-none px-5 py-3 rounded-full font-bold text-xs shadow-xl cursor-pointer">
+  <span class="material-symbols-outlined" style="font-size:16px;">list</span>
+  Daftar Isi
+</button>
+
+<!-- ===== MOBILE TOC DRAWER ===== -->
+<div id="toc-drawer" style="position:fixed;bottom:0;left:0;right:0;z-index:100;background:#FFFFFF;border-radius:24px 24px 0 0;padding:24px 20px 40px;box-shadow:0 -8px 40px rgba(0,0,0,0.15);">
+  <div style="width:40px;height:4px;background:#e0dbd3;border-radius:100px;margin:0 auto 20px;"></div>
+  <h3 style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#797979;margin-bottom:12px;">Daftar Isi</h3>
+  <nav class="flex flex-col gap-1">
+    <a href="#s1" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">1. Informasi yang Kami Kumpulkan</a>
+    <a href="#s2" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">2. Cara Penggunaan Data</a>
+    <a href="#s3" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">3. Berbagi Informasi</a>
+    <a href="#s4" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">4. Keamanan Data</a>
+    <a href="#s5" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">5. Cookie & Pelacakan</a>
+    <a href="#s6" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">6. Hak Pengguna</a>
+    <a href="#s7" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">7. Retensi Data</a>
+    <a href="#s8" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2 border-b border-[#E6E6E6]">8. Perubahan Kebijakan</a>
+    <a href="#s9" onclick="document.getElementById('toc-drawer').classList.remove('open')" class="text-sm font-semibold text-slate-700 py-2">9. Hubungi Kami</a>
+  </nav>
+</div>
+
+<script src="js/kebijakan-privasi.js"></script>
 </body>
 </html>

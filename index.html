@@ -1,113 +1,1644 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PerpusDigital | Under Maintenance</title>
-  <style>
-    :root {
-      --bg: #f6f3ee;
-      --ink: #1d1c17;
-      --muted: #5f5b53;
-      --card: #fffdfa;
-      --line: #d8d2c8;
-      --accent: #101c2e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at top, #efe8db 0%, transparent 45%),
-        var(--bg);
-      color: var(--ink);
-      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-    }
-    main {
-      width: min(720px, 100%);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 40px 28px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(29, 28, 23, 0.06);
-    }
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-    img {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 28px;
-      border: 1px solid var(--line);
-      margin: 8px auto 24px;
-      display: block;
-      background: #eee;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0 auto;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .actions {
-      margin-top: 28px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    a.button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    a.button:hover { transform: translateY(-1px); opacity: 0.92; }
-    .note {
-      margin-top: 24px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .note a { color: var(--ink); }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WLibra | Perpustakaan Digital</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config" src="js/config-index.js"></script>
+<link rel="stylesheet" href="css/index.css"/>
+<style id="hero-satu-layar">
+/* Hero pas satu layar */
+#hero-beranda{display:flex;align-items:center;min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);}
+#hero-beranda > .grid{padding-top:clamp(8px,2.5vh,64px);padding-bottom:clamp(8px,2.5vh,64px);row-gap:clamp(12px,2.5vh,40px);}
+#hero-beranda .eyebrow{margin-bottom:clamp(6px,1.8vh,18px);}
+#hero-beranda h1{font-size:clamp(32px,min(5vw,9vh),72px);margin-bottom:clamp(8px,2vh,24px);}
+#hero-beranda h1 + p{font-size:clamp(13px,2.1vh,18px);line-height:1.6;margin-bottom:clamp(12px,3vh,32px);}
+#hero-beranda h1 ~ div button{padding-top:clamp(9px,1.7vh,16px);padding-bottom:clamp(9px,1.7vh,16px);}
+#hero-beranda h1 ~ div.grid{margin-top:clamp(10px,2.8vh,40px);}
+#hero-beranda h1 ~ div.grid > div{padding:clamp(8px,1.7vh,20px) 20px;}
+#hero-beranda h1 ~ div.grid p:last-child{font-size:clamp(17px,2.8vh,24px);}
+#hero-beranda > .grid > div:last-child > div{min-height:0;height:min(540px,calc(100vh - 150px));height:min(540px,calc(100svh - 150px));padding-bottom:clamp(12px,3vh,32px);}
+#hero-beranda > .grid > div:last-child > div > div:last-child{width:min(420px,100%,calc((100vh - 240px) * 1.15));width:min(420px,100%,calc((100svh - 240px) * 1.15));height:auto;aspect-ratio:1.2;}
+
+/* Tablet dan HP: susunan atas-bawah */
+@media (max-width:1023px){
+  #hero-beranda > .grid > div:last-child > div{height:clamp(170px,30vh,360px);height:clamp(170px,30svh,360px);padding-top:8px;padding-bottom:8px;border-radius:28px;}
+  #hero-beranda > .grid > div:last-child > div > div:first-child{display:none;}
+  #hero-beranda > .grid > div:last-child > div > div:last-child{width:min(360px,100%,calc(30vh * 1.05));width:min(360px,100%,calc(30svh * 1.05));}
+  #hero-beranda h1 ~ div.grid{display:none;}
+}
+@media (max-width:767px){
+  #hero-beranda{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);}
+  #hero-beranda h1{font-size:clamp(28px,min(9vw,5vh),48px);}
+  #hero-beranda h1 ~ div button{padding-left:18px;padding-right:18px;font-size:14px;}
+}
+@media (min-width:1024px) and (max-width:1199px){
+  #hero-beranda h1{font-size:clamp(32px,min(4.2vw,8vh),56px);}
+}
+@media (max-width:767px) and (max-height:700px){
+  #hero-beranda .eyebrow{display:none;}
+  #hero-beranda > .grid > div:last-child > div{height:150px;}
+  #hero-beranda > .grid > div:last-child > div > div:last-child{width:150px;}
+}
+</style>
 </head>
-<body>
-  <main>
-    <div class="badge">Under Maintenance</div>
-    <img src="creepercoder.jpeg" alt="Wilbertlabs" />
-    <h1>Sedang dalam perawatan</h1>
-    <p>Halaman ini sedang diperbarui. Sementara itu, kamu bisa melihat project lain di akun GitHub Wilbertlabs.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/wilbertlabs" target="_blank" rel="noopener noreferrer">Lihat GitHub Wilbertlabs</a>
+<body class="bg-background text-on-background selection:bg-secondary-container">
+
+<!-- ===== BOOK READER MODAL ===== -->
+<div class="modal-overlay" id="reader-modal" style="background:rgba(0,0,0,0.85); z-index:500; align-items:stretch;">
+  <div style="background:#FFFFFF; width:100%; max-width:780px; margin:auto; height:100vh; display:flex; flex-direction:column; position:relative;">
+    <!-- Reader Header -->
+    <div style="background:#353232; color:white; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <button onclick="readerTryClose()" style="background:none; border:none; color:white; cursor:pointer; display:flex; align-items:center; gap:4px; font-size:13px; opacity:0.8; padding:0; flex-shrink:0;">
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span><span class="hidden sm:inline">Kembali</span>
+        </button>
+        <span style="color:rgba(255,255,255,0.3)" class="hidden sm:inline">|</span>
+        <span id="reader-book-title" style="font-family:'Newsreader',serif; font-size:13px; font-weight:700; opacity:0.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;"></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        <span id="reader-page-info" style="font-size:11px; opacity:0.6; font-weight:600;" class="hidden sm:inline"></span>
+        <button onclick="changeFont(-1)" style="background:rgba(255,255,255,0.1); border:none; color:white; cursor:pointer; width:30px; height:30px; border-radius:50%; font-size:12px; display:flex;align-items:center;justify-content:center;">A−</button>
+        <button onclick="changeFont(1)" style="background:rgba(255,255,255,0.1); border:none; color:white; cursor:pointer; width:30px; height:30px; border-radius:50%; font-size:14px; display:flex;align-items:center;justify-content:center;">A+</button>
+      </div>
     </div>
-    <p class="note">Atau kunjungi langsung: <a href="https://github.com/wilbertlabs" target="_blank" rel="noopener noreferrer">github.com/wilbertlabs</a></p>
+    <!-- Chapter Navigation -->
+    <div id="reader-chapters" style="background:#F6F6F6; border-bottom:1px solid #E6E6E6; padding:8px 16px; display:flex; gap:8px; overflow-x:auto; flex-shrink:0;" class="hide-scrollbar"></div>
+    <!-- Progress Bar -->
+    <div style="height:3px; background:#E6E6E6; flex-shrink:0;">
+      <div id="reader-progress" style="height:100%; background:#EB6F2D; transition:width 0.3s; width:0%;"></div>
+    </div>
+    <!-- Content Area -->
+    <div id="reader-content" style="flex:1; overflow-y:auto; padding:24px 20px; font-family:'Newsreader',serif; font-size:17px; line-height:1.9; color:#353232;" class="hide-scrollbar sm:[padding:48px_64px] sm:[font-size:19px]"></div>
+    <!-- Reader Footer -->
+    <div style="background:#FFFFFF; border-top:1px solid #E6E6E6; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:8px;">
+      <button onclick="readerPrev()" id="reader-prev-btn" style="display:flex; align-items:center; gap:6px; background:#353232; color:white; border:none; padding:8px 16px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:12px; cursor:pointer;" class="reader-footer-btn">
+        <span class="material-symbols-outlined" style="font-size:16px;">chevron_left</span> <span class="hidden sm:inline">Sebelumnya</span>
+      </button>
+      <div style="text-align:center; min-width:0; flex:1; padding:0 8px;">
+        <div id="reader-chapter-title" style="font-family:'Newsreader',serif; font-weight:700; font-size:13px; color:#353232; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        <div id="reader-chapter-sub" style="font-size:10px; color:#797979; margin-top:2px;"></div>
+      </div>
+      <button onclick="readerNext()" id="reader-next-btn" style="display:flex; align-items:center; gap:6px; background:#EB6F2D; color:white; border:none; padding:8px 16px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:12px; cursor:pointer;" class="reader-footer-btn">
+        <span class="hidden sm:inline">Selanjutnya</span> <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+      </button>
+      <button onclick="readerSelesai()" id="reader-finish-btn" style="display:none; align-items:center; gap:6px; background:#EB6F2D; color:#241a00; border:none; padding:8px 20px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:12px; cursor:pointer;" class="reader-footer-btn">
+        <span class="material-symbols-outlined" style="font-size:16px;">task_alt</span> <span class="hidden sm:inline">Selesai Membaca</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== POPUP KONFIRMASI KELUAR READER ===== -->
+<div id="reader-exit-popup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:600; align-items:center; justify-content:center;">
+  <div style="background:#FFFFFF; border-radius:20px; padding:40px 36px; max-width:400px; width:90%; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.25); animation:fadeIn 0.2s ease;">
+    <div style="width:56px; height:56px; background:#F6F6F6; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+      <span class="material-symbols-outlined" style="font-size:28px; color:#755b00;">menu_book</span>
+    </div>
+    <h3 style="font-family:'Newsreader',serif; font-size:1.5em; font-weight:800; color:#353232; margin-bottom:10px;">Tinggalkan Bacaan?</h3>
+    <p style="font-size:13px; color:#797979; line-height:1.7; margin-bottom:28px;">Progres membaca Anda sudah tersimpan.<br>Anda bisa melanjutkan kapan saja.</p>
+    <div style="display:flex; gap:12px; justify-content:center;">
+      <button onclick="readerExitConfirm()" style="background:#353232; color:white; border:none; padding:12px 28px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; cursor:pointer;">Ya, Keluar</button>
+      <button onclick="readerExitCancel()" style="background:#F6F6F6; color:#353232; border:none; padding:12px 28px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; cursor:pointer;">Lanjut Membaca</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== POPUP SELAMAT SELESAI MEMBACA ===== -->
+<div id="reader-done-popup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:600; align-items:center; justify-content:center;">
+  <div style="background:#FFFFFF; border-radius:20px; padding:48px 40px; max-width:420px; width:90%; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.25); animation:fadeIn 0.2s ease;">
+    <div style="font-size:52px; margin-bottom:16px;">&#127881;</div>
+    <h3 style="font-family:'Newsreader',serif; font-size:1.8em; font-weight:800; color:#353232; margin-bottom:8px;">Selamat!</h3>
+    <p id="reader-done-text" style="font-size:14px; color:#797979; line-height:1.7; margin-bottom:28px;">Anda telah menyelesaikan buku ini.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button onclick="readerDoneClose()" style="background:#EB6F2D; color:white; border:none; padding:12px 28px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:16px;">dashboard</span> Ke Dashboard
+      </button>
+      <button onclick="readerDoneStay()" style="background:#F6F6F6; color:#353232; border:none; padding:12px 28px; border-radius:100px; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; cursor:pointer;">Tutup Reader</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast">
+  <div class="bg-[#353232] text-white px-6 py-3 rounded-full text-sm font-semibold shadow-xl flex items-center gap-3">
+    <span class="material-symbols-outlined text-sm" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="auth-page" id="login-modal" aria-hidden="true">
+  <div class="auth-shell">
+    <div class="auth-form-side">
+      <div class="auth-topbar">
+        <a onclick="closeModal('login-modal'); goTo('beranda')" class="brand-mark text-xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/><path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/><path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <button onclick="closeModal('login-modal')" class="auth-close" aria-label="Tutup">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <p class="auth-kicker">Masuk ke WLibra</p>
+          <h2 class="auth-title">Selamat Datang <span class="heading-accent">Kembali</span></h2>
+          <p class="auth-sub">Masukkan email dan kata sandi untuk melanjutkan membaca.</p>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
+            <div class="auth-field">
+              <label class="auth-label" for="login-email">Email</label>
+              <input id="login-email" type="email" autocomplete="email" placeholder="nama@email.com" class="auth-input"/>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="login-password">Kata Sandi</label>
+              <div class="auth-input-wrap">
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="auth-input"/>
+                <button type="button" class="auth-eye" onclick="togglePassword('login-password', this)" aria-label="Tampilkan kata sandi">
+                  <span class="material-symbols-outlined">visibility_off</span>
+                </button>
+              </div>
+            </div>
+            <p id="login-error" class="auth-error" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Masuk</button>
+          </form>
+          <p class="auth-switch">Belum punya akun? <a onclick="switchModal('login-modal','register-modal')" class="auth-link">Daftar sekarang</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="auth-visual-side" aria-hidden="true">
+      <div class="auth-visual-inner">
+        <p class="auth-visual-kicker">Ruang baca digital</p>
+        <h3 class="auth-visual-title">Ribuan cerita,<br/><span style="color:#FFE2D2;">satu lentera.</span></h3>
+        <p class="auth-visual-sub">Masuk untuk melanjutkan bacaan, menyimpan favorit, dan melihat riwayat Anda.</p>
+        <div class="auth-preview">
+          <div class="auth-preview-card auth-preview-main">
+            <div class="auth-preview-top">
+              <div>
+                <p class="auth-preview-label">Sedang Dibaca</p>
+                <p class="auth-preview-book">Lentera di Ujung Malam</p>
+                <p class="auth-preview-author">oleh Wilbert</p>
+              </div>
+              <div class="auth-preview-lantern">
+                <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="rgba(255,255,255,.9)" stroke-width="1.3"/><path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#FFD7BF"/><path d="M9 17.5h6M9.5 20h5" stroke="rgba(255,255,255,.9)" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="auth-progress"><span style="width:68%"></span></div>
+            <div class="auth-preview-meta"><span>Bab 3 dari 5</span><span>68%</span></div>
+          </div>
+          <div class="auth-preview-row">
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#2d2a2a,#5a3a2a);"><span>Lentera di Ujung Malam</span></div>
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#5a3d2a,#a86a45);"><span>Garis Waktu Peradaban</span></div>
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#3f5a4a,#7a9a86);"><span>Ketenangan di Era Bising</span></div>
+          </div>
+          <div class="auth-preview-card auth-preview-float">
+            <div class="auth-float-icon"><span class="material-symbols-outlined" style="font-size:18px;">favorite</span></div>
+            <div>
+              <p class="auth-float-title">Favorit tersimpan</p>
+              <p class="auth-float-sub">Koleksi bacaanmu, rapi di satu tempat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-visual-glow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="auth-page" id="register-modal" aria-hidden="true">
+  <div class="auth-shell">
+    <div class="auth-form-side">
+      <div class="auth-topbar">
+        <a onclick="closeModal('register-modal'); goTo('beranda')" class="brand-mark text-xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/><path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/><path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <button onclick="closeModal('register-modal')" class="auth-close" aria-label="Tutup">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <p class="auth-kicker">Mulai dengan WLibra</p>
+          <h2 class="auth-title">Buat <span class="heading-accent">Akun</span></h2>
+          <p class="auth-sub">Mulai koleksi bacaan Anda di WLibra.</p>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleRegister();">
+            <div class="auth-field">
+              <label class="auth-label" for="register-name">Nama Lengkap</label>
+              <input id="register-name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" class="auth-input"/>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="register-email">Email</label>
+              <input id="register-email" type="email" autocomplete="email" placeholder="nama@email.com" class="auth-input"/>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="register-password">Kata Sandi</label>
+              <div class="auth-input-wrap">
+                <input id="register-password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" class="auth-input"/>
+                <button type="button" class="auth-eye" onclick="togglePassword('register-password', this)" aria-label="Tampilkan kata sandi">
+                  <span class="material-symbols-outlined">visibility_off</span>
+                </button>
+              </div>
+              <p class="auth-hint">Gunakan minimal 8 karakter.</p>
+            </div>
+            <p id="register-error" class="auth-error" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Daftar Sekarang</button>
+          </form>
+          <p class="auth-switch">Sudah punya akun? <a onclick="switchModal('register-modal','login-modal')" class="auth-link">Masuk</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="auth-visual-side" aria-hidden="true">
+      <div class="auth-visual-inner">
+        <p class="auth-visual-kicker">Ruang baca digital</p>
+        <h3 class="auth-visual-title">Ribuan cerita,<br/><span style="color:#FFE2D2;">satu lentera.</span></h3>
+        <p class="auth-visual-sub">Masuk untuk melanjutkan bacaan, menyimpan favorit, dan melihat riwayat Anda.</p>
+        <div class="auth-preview">
+          <div class="auth-preview-card auth-preview-main">
+            <div class="auth-preview-top">
+              <div>
+                <p class="auth-preview-label">Sedang Dibaca</p>
+                <p class="auth-preview-book">Lentera di Ujung Malam</p>
+                <p class="auth-preview-author">oleh Wilbert</p>
+              </div>
+              <div class="auth-preview-lantern">
+                <svg viewBox="0 0 24 24" fill="none" width="28" height="28"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="rgba(255,255,255,.9)" stroke-width="1.3"/><path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#FFD7BF"/><path d="M9 17.5h6M9.5 20h5" stroke="rgba(255,255,255,.9)" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="auth-progress"><span style="width:68%"></span></div>
+            <div class="auth-preview-meta"><span>Bab 3 dari 5</span><span>68%</span></div>
+          </div>
+          <div class="auth-preview-row">
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#2d2a2a,#5a3a2a);"><span>Lentera di Ujung Malam</span></div>
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#5a3d2a,#a86a45);"><span>Garis Waktu Peradaban</span></div>
+            <div class="auth-mini-cover" style="background:linear-gradient(180deg,#3f5a4a,#7a9a86);"><span>Ketenangan di Era Bising</span></div>
+          </div>
+          <div class="auth-preview-card auth-preview-float">
+            <div class="auth-float-icon"><span class="material-symbols-outlined" style="font-size:18px;">favorite</span></div>
+            <div>
+              <p class="auth-float-title">Favorit tersimpan</p>
+              <p class="auth-float-sub">Koleksi bacaanmu, rapi di satu tempat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-visual-glow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: BERANDA ===== -->
+<div data-page="beranda" class="active page-enter">
+  <!-- TopNavBar -->
+  <nav class="site-nav w-full top-0 md:fixed sticky z-50 px-3 sm:px-6 pt-0 md:pt-2">
+    <div class="nav-pill flex items-center justify-between px-4 sm:px-8 py-3 w-full">
+      <div class="flex items-center gap-6 lg:gap-12">
+        <a onclick="goTo('beranda')" class="brand-mark text-xl sm:text-2xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/>
+            <path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/>
+            <path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 font-body text-[15px]">
+          <a onclick="goTo('beranda')" class="text-[#353232] font-medium border-b-2 border-[#EB6F2D] pb-1 cursor-pointer active:opacity-80 transition-all">Beranda</a>
+          <a onclick="goTo('katalog')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Katalog</a>
+          <a onclick="goTo('dashboard')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Dashboard</a>
+          <a onclick="goTo('tentang')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Tentang</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden lg:flex items-center bg-[#F6F6F6] rounded-full px-4 py-2.5 w-64 transition-all border border-transparent focus-within:bg-white focus-within:border-[#E6E6E6]">
+          <span class="material-symbols-outlined text-outline text-sm cursor-pointer" onclick="doSearch(document.getElementById('nav-search-home').value.trim())">search</span>
+          <input onkeydown="handleSearch(event)" oninput="liveSearch(this.value)" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-2" placeholder="Cari judul atau penulis..." type="text" id="nav-search-home"/>
+        </div>
+        <div class="hidden md:flex items-center gap-2" id="beranda-nav-right">
+          <button onclick="openModal('login-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold text-[#353232] hover:bg-[#F6F6F6] transition-all">Masuk</button>
+          <button onclick="openModal('register-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold bg-[#EB6F2D] text-white hover:bg-[#D85F1F] transition-all">Daftar</button>
+        </div>
+        <!-- Hamburger for mobile -->
+        <button onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors" id="hamburger-btn">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#E6E6E6] px-4 py-4 space-y-1">
+      <div class="flex items-center bg-surface-container-high rounded-full px-4 py-2 mb-3">
+        <span class="material-symbols-outlined text-outline text-sm">search</span>
+        <input onkeydown="handleSearch(event)" oninput="liveSearch(this.value)" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-2" placeholder="Cari judul atau penulis..." type="text"/>
+      </div>
+      <a onclick="goTo('beranda'); closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#353232] font-bold cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">home</span> Beranda</a>
+      <a onclick="goTo('katalog'); closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">library_books</span> Katalog</a>
+      <a onclick="goTo('dashboard'); closeMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">dashboard</span> Dashboard</a>
+      <div class="flex gap-2 px-4 pt-3 border-t border-[#E6E6E6] mt-2" id="mobile-menu-auth">
+        <button onclick="openModal('login-modal'); closeMobileMenu()" class="flex-1 py-2 rounded-full font-semibold text-sm text-slate-600 border border-outline-variant hover:bg-surface-container-high transition-all">Masuk</button>
+        <button onclick="openModal('register-modal'); closeMobileMenu()" class="flex-1 py-2 rounded-full font-semibold text-sm bg-primary text-on-primary hover:opacity-90 transition-all">Daftar</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="md:pt-[110px]">
+    <!-- Hero Section -->
+    <section id="hero-beranda" class="relative overflow-hidden bg-white">
+      <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8 w-full relative z-10 grid lg:grid-cols-2 items-center gap-10 lg:gap-16 py-14 lg:py-24">
+        <div class="max-w-2xl">
+          <span class="eyebrow">Perpustakaan digital untuk pembaca Indonesia</span>
+          <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-medium text-[#353232] leading-[1.08] mb-6 tracking-[-0.02em]">
+            <span class="hero-word" style="animation-delay:.05s">Ribuan</span>
+            <span class="hero-word" style="animation-delay:.12s">Buku</span>
+            <span class="hero-word" style="animation-delay:.19s">Digital,</span><br/>
+            <span class="hero-word heading-accent" style="animation-delay:.3s">Satu</span>
+            <span class="hero-word heading-accent" style="animation-delay:.37s">Klik</span>
+            <span class="hero-word" style="animation-delay:.44s">dari</span>
+            <span class="hero-word" style="animation-delay:.5s">Anda.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-[#797979] font-body leading-relaxed mb-8 max-w-xl">Temukan cerita, ilmu, dan gagasan baru dalam ruang baca yang tenang. Koleksi WLibra dikurasi agar kamu bisa langsung menemukan bacaan yang layak dibuka.</p>
+          <div class="flex flex-wrap gap-3 sm:gap-4">
+            <button onclick="goTo('katalog')" class="btn-primary px-7 sm:px-8 py-3.5 sm:py-4 text-base inline-flex items-center gap-2">
+              Mulai Membaca <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+            <button onclick="goTo('katalog')" class="btn-secondary px-7 sm:px-8 py-3.5 sm:py-4 text-base inline-flex items-center gap-2">
+              Jelajahi Koleksi
+            </button>
+          </div>
+          <div class="mt-10 grid grid-cols-2 gap-4 max-w-md">
+            <div class="bg-[#F6F6F6] rounded-[24px] p-5 border border-[#E6E6E6]">
+              <p class="text-sm text-[#797979] mb-1">Koleksi kurasi</p>
+              <p class="text-2xl font-medium text-[#353232]">Ribuan <span class="text-[#EB6F2D]">judul</span></p>
+            </div>
+            <div class="bg-white rounded-[24px] p-5 border border-[#E6E6E6]">
+              <p class="text-sm text-[#797979] mb-1">Akses baca</p>
+              <p class="text-2xl font-medium text-[#353232]">Kapan <span class="text-[#EB6F2D]">saja</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="relative bg-[#F6F6F6] rounded-[40px] p-6 sm:p-8 border border-[#E6E6E6] min-h-[420px] sm:min-h-[520px] flex items-end justify-center overflow-visible">
+            <div class="absolute top-6 right-6 bg-white/90 backdrop-blur rounded-full px-4 py-2 text-sm text-[#797979] border border-[#E6E6E6] shadow-sm">Ruang baca hangat</div>
+            <div class="relative w-full max-w-[420px] h-[340px] sm:h-[420px]">
+              <div class="book-card absolute left-2 sm:left-0 bottom-0 w-[42%] float-book" style="z-index:2;">
+                <div class="book-cover aspect-[3/4.4]">
+                  <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWttoKn-UsqdIMwOL2BhgSyUzL4zE1WayQ5PkuVsyAye4wPHNHjT-fOcsmmD3dVbpgisnt32JLlY9h6ryGI-32aspvCi89sA8z3b2p605PcJacn1ELe1oQjBfRc_8GiOOrXMVgIt5PAU4TjEwZM3APCaQ_YhcsGEE4Hnui-V1r1M3P6lOPpk6Lvi65Tn0oRwHl7AhhqqfzpBiOWYbL_DFCmP8DjKZYS1kEjkuZmnt8hMhMJy2-CXwNG_hpzWwVqG2XqkSVX-WqyQ" alt="Sampul buku Lentera di Ujung Malam"/>
+                </div>
+              </div>
+              <div class="book-card absolute left-1/2 -translate-x-1/2 bottom-4 w-[48%] float-book delay" style="z-index:3;">
+                <div class="book-cover aspect-[3/4.5]">
+                  <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVplIRtcWoFjS6SgnaBQE9Gjfp3FN6KHnPRE0vKdqY9nFuKquN6rSFgm_KXwR-EN6gdDXIA0uwWVi5kaQM7-6EAemYZhvl3IimAyjC6ofBACJG7yE_XbyuaBZmRZ3uPwnjKjlZmvfr0Ae4ILSPXt6bgwl4vUXNMolgTvKzWS2CxB1ePuOGeMdNBHaTQ0_r6gNF3sgXvhijm_ZFcLb8DuJgbYwZEXN-TngEPg8ZFHVJ6LwkwpLCnbBiN4D54-8B8YcU3rNowdgdNn8" alt="Sampul buku Garis Waktu Peradaban"/>
+                </div>
+              </div>
+              <div class="book-card absolute right-2 sm:right-0 bottom-0 w-[42%] float-book" style="z-index:2; animation-delay:.6s;">
+                <div class="book-cover aspect-[3/4.4]">
+                  <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChZ-h9bfjZyAWydZJ9XRIGUFIS4yVbib79kV33Et9Eq01KRX2lo-gS6J8MwYEJvE4mNLufRIrSioBJQnQ97BtKbzis4PS2Xvk25VtgXQNYrklpNR9OrrLiEedGw2zbY6MuCQkJ96OUnlAu4a1J_vsgxbqqzJ9PbalpyoSwjAe-qcLOfjTuiGhRmIJQLrLbONYVGQmoxQZLyHmoHqyzEULhZOu0bm9ChAnFup7t_xTtgC5Q8n-LjO2vc0O_ZVZZA17uikHEcV4srwI" alt="Sampul buku Ketenangan di Era Bising"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Pilihan -->
+    <section class="py-10 sm:py-16 bg-white reveal">
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8">
+        <div class="soft-block category-soft-block">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6">
+            <div class="max-w-2xl">
+              <span class="eyebrow">Kategori pilihan</span>
+              <h2 class="font-headline text-[28px] sm:text-[36px] font-medium text-[#353232] leading-tight tracking-[-0.02em]">Temukan bacaan <span class="heading-accent">sesuai minatmu</span>.</h2>
+              <p class="text-[13px] text-[#797979] mt-3 max-w-xl">Dari fiksi sampai sains, setiap kategori dirapikan agar kamu cepat sampai ke buku yang ingin dibaca.</p>
+            </div>
+            <button onclick="goTo('katalog')" class="btn-secondary px-6 py-3 text-sm inline-flex items-center gap-2 self-start">
+              Lihat Semua Kategori <span class="material-symbols-outlined text-[18px]">north_east</span>
+            </button>
+          </div>
+          <div class="category-grid">
+            <div onclick="goToKatalogKategori('Fiksi')" tabindex="0" role="button" aria-label="Lihat kategori Fiksi" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">auto_stories</span></div>
+              <div class="category-card-body">
+                <h3>Fiksi</h3>
+                <p>Novel, cerpen, dan dunia imajinasi yang layak kamu jelajahi.</p>
+                <span id="cat-count-Fiksi" class="category-count">— Judul</span>
+              </div>
+            </div>
+            <div onclick="goToKatalogKategori('Non-Fiksi')" tabindex="0" role="button" aria-label="Lihat kategori Non-Fiksi" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">menu_book</span></div>
+              <div class="category-card-body">
+                <h3>Non-Fiksi</h3>
+                <p>Biografi, memoar, dan esai yang memperluas cara pandang.</p>
+                <span id="cat-count-Non-Fiksi" class="category-count">— Judul</span>
+              </div>
+            </div>
+            <div onclick="goToKatalogKategori('Sains')" tabindex="0" role="button" aria-label="Lihat kategori Sains &amp; Teknologi" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">biotech</span></div>
+              <div class="category-card-body">
+                <h3>Sains &amp; Teknologi</h3>
+                <p>Ide, penemuan, dan pengetahuan untuk rasa ingin tahu.</p>
+                <span id="cat-count-Teknologi" class="category-count">— Judul</span>
+              </div>
+            </div>
+            <div onclick="goToKatalogKategori('Sejarah')" tabindex="0" role="button" aria-label="Lihat kategori Sejarah" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">history_edu</span></div>
+              <div class="category-card-body">
+                <h3>Sejarah</h3>
+                <p>Jejak peristiwa dan peradaban yang membentuk hari ini.</p>
+                <span id="cat-count-Sejarah" class="category-count">— Judul</span>
+              </div>
+            </div>
+            <div onclick="goToKatalogKategori('Bisnis')" tabindex="0" role="button" aria-label="Lihat kategori Bisnis" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">business_center</span></div>
+              <div class="category-card-body">
+                <h3>Bisnis</h3>
+                <p>Strategi, ekonomi, dan keputusan untuk bertumbuh.</p>
+                <span id="cat-count-Bisnis" class="category-count">— Judul</span>
+              </div>
+            </div>
+            <div onclick="goToKatalogKategori('Seni')" tabindex="0" role="button" aria-label="Lihat kategori Seni &amp; Budaya" class="category-card cursor-pointer">
+              <div class="cat-icon"><span class="material-symbols-outlined">palette</span></div>
+              <div class="category-card-body">
+                <h3>Seni &amp; Budaya</h3>
+                <p>Karya visual, tradisi, dan ekspresi manusia.</p>
+                <span id="cat-count-Seni" class="category-count">— Judul</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buku Terpopuler -->
+    <section class="py-12 sm:py-20 bg-white reveal">
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14">
+          <div>
+            <span class="eyebrow">Buku terpopuler</span>
+            <h2 class="font-headline text-3xl sm:text-5xl font-medium text-[#353232] tracking-[-0.02em]">Pilihan yang paling <span class="heading-accent">sering dibaca</span>.</h2>
+          </div>
+          <button onclick="goTo('katalog')" class="text-[#353232] font-semibold text-sm inline-flex items-center gap-2 hover:text-[#EB6F2D] transition-colors">Lihat katalog <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          <!-- Book Card 1 -->
+          <div onclick="goToDetail('lentera')" class="book-card group cursor-pointer reveal">
+            <div class="book-cover relative mb-6 aspect-[3/4] bg-surface-container-high">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWttoKn-UsqdIMwOL2BhgSyUzL4zE1WayQ5PkuVsyAye4wPHNHjT-fOcsmmD3dVbpgisnt32JLlY9h6ryGI-32aspvCi89sA8z3b2p605PcJacn1ELe1oQjBfRc_8GiOOrXMVgIt5PAU4TjEwZM3APCaQ_YhcsGEE4Hnui-V1r1M3P6lOPpk6Lvi65Tn0oRwHl7AhhqqfzpBiOWYbL_DFCmP8DjKZYS1kEjkuZmnt8hMhMJy2-CXwNG_hpzWwVqG2XqkSVX-WqyQ" alt="Lentera di Ujung Malam"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6 text-center">
+                <p class="text-white text-xs font-medium leading-relaxed italic">"Sebuah mahakarya yang mendefinisikan ulang batas antara realita dan fiksi."</p>
+              </div>
+            </div>
+            <h3 class="font-headline font-medium text-lg mb-1 line-clamp-1 text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Lentera di Ujung Malam</h3>
+            <p class="text-[#797979] text-sm mb-3">Wilbert</p>
+            <div class="flex items-center gap-1 text-[#EB6F2D] mb-4">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="text-xs font-bold font-body">4.9 (12.4k)</span>
+            </div>
+            <button onclick="event.stopPropagation(); addToFav(this, 'Lentera di Ujung Malam')" class="favorite-btn w-full py-3 bg-[#F6F6F6] text-[#353232] border border-[#E6E6E6] rounded-full font-semibold text-sm hover:border-[#EB6F2D] hover:text-[#EB6F2D] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+            </button>
+          </div>
+          <!-- Book Card 2 -->
+          <div onclick="goToDetail('garis')" class="book-card group cursor-pointer reveal">
+            <div class="book-cover relative mb-6 aspect-[3/4] bg-surface-container-high">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVplIRtcWoFjS6SgnaBQE9Gjfp3FN6KHnPRE0vKdqY9nFuKquN6rSFgm_KXwR-EN6gdDXIA0uwWVi5kaQM7-6EAemYZhvl3IimAyjC6ofBACJG7yE_XbyuaBZmRZ3uPwnjKjlZmvfr0Ae4ILSPXt6bgwl4vUXNMolgTvKzWS2CxB1ePuOGeMdNBHaTQ0_r6gNF3sgXvhijm_ZFcLb8DuJgbYwZEXN-TngEPg8ZFHVJ6LwkwpLCnbBiN4D54-8B8YcU3rNowdgdNn8" alt="Garis Waktu Peradaban"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6 text-center">
+                <p class="text-white text-xs font-medium leading-relaxed italic">"Eksplorasi mendalam tentang perjalanan peradaban manusia dari masa ke masa."</p>
+              </div>
+            </div>
+            <h3 class="font-headline font-medium text-lg mb-1 line-clamp-1 text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Garis Waktu Peradaban</h3>
+            <p class="text-[#797979] text-sm mb-3">Wilbert</p>
+            <div class="flex items-center gap-1 text-[#EB6F2D] mb-4">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="text-xs font-bold font-body">4.8 (9.1k)</span>
+            </div>
+            <button onclick="event.stopPropagation(); addToFav(this, 'Garis Waktu Peradaban')" class="favorite-btn w-full py-3 bg-[#F6F6F6] text-[#353232] border border-[#E6E6E6] rounded-full font-semibold text-sm hover:border-[#EB6F2D] hover:text-[#EB6F2D] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+            </button>
+          </div>
+          <!-- Book Card 3 -->
+          <div onclick="goToDetail('tenang')" class="group cursor-pointer">
+            <div class="book-cover relative mb-6 aspect-[3/4] bg-surface-container-high">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChZ-h9bfjZyAWydZJ9XRIGUFIS4yVbib79kV33Et9Eq01KRX2lo-gS6J8MwYEJvE4mNLufRIrSioBJQnQ97BtKbzis4PS2Xvk25VtgXQNYrklpNR9OrrLiEedGw2zbY6MuCQkJ96OUnlAu4a1J_vsgxbqqzJ9PbalpyoSwjAe-qcLOfjTuiGhRmIJQLrLbONYVGQmoxQZLyHmoHqyzEULhZOu0bm9ChAnFup7t_xTtgC5Q8n-LjO2vc0O_ZVZZA17uikHEcV4srwI" alt="Ketenangan di Era Bising"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6 text-center">
+                <p class="text-white text-xs font-medium leading-relaxed italic">"Panduan mendalam tentang ketenangan jiwa di tengah hiruk-pikuk modernitas."</p>
+              </div>
+            </div>
+            <h3 class="font-headline font-medium text-lg mb-1 line-clamp-1 text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Ketenangan di Era Bising</h3>
+            <p class="text-[#797979] text-sm mb-3">Wilbert</p>
+            <div class="flex items-center gap-1 text-[#EB6F2D] mb-4">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="text-xs font-bold font-body">4.7 (5.2k)</span>
+            </div>
+            <button onclick="event.stopPropagation(); addToFav(this, 'Ketenangan di Era Bising')" class="favorite-btn w-full py-3 bg-[#F6F6F6] text-[#353232] border border-[#E6E6E6] rounded-full font-semibold text-sm hover:border-[#EB6F2D] hover:text-[#EB6F2D] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+            </button>
+          </div>
+          <!-- Book Card 4 -->
+          <div onclick="goToDetail('logika')" class="group cursor-pointer">
+            <div class="book-cover relative mb-6 aspect-[3/4] bg-surface-container-high">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjlsfglwBYEWqUEcbMow71ObMQzeysze_WCdFMuIM85MXzTRbxoZ96xIh1Jr6W1wVt-CArXjtpdF1NE-8SsIeaaZU1vxGI8WYQ_HQ15R83eXRLIEmHcGSrGLOo9sYh57bAHuQ-aZ-g0hKkvCailhYBIUODzI6P8ZGFJn2E6Hm_5KME4ltP-MTJhg3h_-laLZoLYDmP6cX5JXzrWHI3duQgsgG4sxlsGjvY3JP5yt70-GOcjiC3vca4huuFHqbjpggJWDWJ1eBWMSE" alt="Logika dan Paradoks"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6 text-center">
+                <p class="text-white text-xs font-medium leading-relaxed italic">"Eksplorasi paradoks intelektual yang menantang batas nalar manusia."</p>
+              </div>
+            </div>
+            <h3 class="font-headline font-medium text-lg mb-1 line-clamp-1 text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Logika &amp; Paradoks</h3>
+            <p class="text-[#797979] text-sm mb-3">Wilbert</p>
+            <div class="flex items-center gap-1 text-[#EB6F2D] mb-4">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="text-xs font-bold font-body">4.6 (3.8k)</span>
+            </div>
+            <button onclick="event.stopPropagation(); addToFav(this, 'Logika & Paradoks')" class="favorite-btn w-full py-3 bg-[#F6F6F6] text-[#353232] border border-[#E6E6E6] rounded-full font-semibold text-sm hover:border-[#EB6F2D] hover:text-[#EB6F2D] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+            </button>
+          </div>
+          <!-- Book Card 5 -->
+          <div onclick="goToDetail('bayang')" class="book-card group cursor-pointer reveal">
+            <div class="book-cover relative mb-6 aspect-[3/4] bg-surface-container-high">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdjd77bBpCUtyXk4fK_iVw6Av0BtSBS3Hif71FoAjvp7sugZ1_4InRjER2b-G-jHoQq1iY5XVF4dxrQ33yHXaOXQVO3ODW1kyKymZBIE7zurBXC9dYMR0CPj5ORl2SOWh2IDdeVsU_fuWBNWnprQgmxHselbl4LKbXbfnta4UjVoaBGZU481JXn7P2To2fIBUUWyOtI1t0sUk9OqSIesQW0e8pOmojaKtoTL4HESHSbRXro5WEXRui8bHVHPZ7U2rmU_-cbcE" alt="Bayang Terakhir"/>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6 text-center">
+                <p class="text-white text-xs font-medium leading-relaxed italic">"Thriller psikologis yang memukau dengan plot twist yang tak terduga."</p>
+              </div>
+            </div>
+            <h3 class="font-headline font-medium text-lg mb-1 line-clamp-1 text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Bayang Terakhir</h3>
+            <p class="text-[#797979] text-sm mb-3">Wilbert</p>
+            <div class="flex items-center gap-1 text-[#EB6F2D] mb-4">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="text-xs font-bold font-body">4.5 (2.9k)</span>
+            </div>
+            <button onclick="event.stopPropagation(); addToFav(this, 'Bayang Terakhir')" class="favorite-btn w-full py-3 bg-[#F6F6F6] text-[#353232] border border-[#E6E6E6] rounded-full font-semibold text-sm hover:border-[#EB6F2D] hover:text-[#EB6F2D] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+            </button>
+          </div>
+        </div>
+        <div class="mt-12">
+          <button onclick="goTo('katalog')" class="btn-secondary px-8 py-3.5 text-sm inline-flex items-center gap-2">Lihat Semua Koleksi <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Baru Ditambahkan -->
+    <section class="py-12 sm:py-20 bg-[#F6F6F6] reveal">
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="relative">
+            <div class="rounded-[40px] overflow-hidden border border-[#E6E6E6] bg-white p-4 sm:p-6">
+              <img class="w-full aspect-[4/3] object-cover rounded-[28px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANKBMqkrdg5SxxMZzfn4ltneqRmanbTvBtiliEwV8oi034jkG11r8WQtA-PCJDnJRfgi3M7IfuXBgjrewkYteO3GaQbpoqT-PhGiU_IEFjMcemrIT_Dta4JNuIs4LrH0rd36ydZAjZouYM5_Qzxo2fDH4tlk7G3lfxp_wv-FkszV5T5CkkeGagyqCLwAxNzSZLFpbLZV5KPD4B4N2RqtAneeyTLqGdAIIl3aQ6RSX7KRJ_JdWuZpUx8MdhzLhLMejQnjgNLXxCU3Q" alt="Rak buku WLibra"/>
+            </div>
+            <div class="absolute -bottom-5 right-4 sm:right-8 bg-white border border-[#E6E6E6] rounded-[24px] px-5 py-4 shadow-[0_12px_28px_rgba(53,50,50,.08)]">
+              <p class="text-xs text-[#797979]">Kurasi baru</p>
+              <p class="text-lg font-medium text-[#353232]">Siap <span class="text-[#EB6F2D]">dibaca</span></p>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">Baru ditambahkan</span>
+            <h2 class="font-headline text-3xl sm:text-5xl font-medium text-[#353232] leading-tight tracking-[-0.02em] mb-5">Buku segar untuk <span class="heading-accent">rak bacamu</span>.</h2>
+            <p class="text-[#797979] mb-8 max-w-xl">Judul-judul terbaru sudah masuk ke WLibra. Pilih satu, buka detailnya, lalu mulai membaca.</p>
+            <div class="space-y-4">
+              <div onclick="goToDetail('arsitektur')" class="group cursor-pointer flex items-center gap-4 bg-white rounded-[20px] p-4 border border-[#E6E6E6] hover:border-[#EB6F2D]/40 transition-all reveal">
+                <img class="w-14 h-20 object-cover rounded-lg flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw-3v4M7d14e2nwwozv4vgUhORwqqZBj3w9oZilmI-nzllQtLBuYf0lDXsB70uwLOgXzIN6Unb36tVYkM94Ol0S6z3OaclHk_HUkUmOkXlM59dwdn49HyvdFDyGhA3v40CUz_rwQqVXZ2PNFwSrBqNfGyP7QC0xhx8T1vdEbA-ohgQsgGAJ_R7-ShW8MvyHKQ0ggNHdpw4MeGhGPqdRXd4_-Lk6un2zrr49P4C3D1lAxdnT9WMBi7ZN6jyuk09yNpIWTaThkdnhZg" alt="Sampul Arsitektur Informasi Digital"/>
+                <div class="min-w-0 flex-1"><p class="font-medium text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Arsitektur Informasi Digital</p><p class="text-sm text-[#797979]">Wilbert</p></div>
+                <span class="material-symbols-outlined text-[#CFCBCB] group-hover:text-[#EB6F2D]">arrow_forward</span>
+              </div>
+              <div onclick="goToDetail('terang')" class="group cursor-pointer flex items-center gap-4 bg-white rounded-[20px] p-4 border border-[#E6E6E6] hover:border-[#EB6F2D]/40 transition-all reveal">
+                <img class="w-14 h-20 object-cover rounded-lg flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-hkhIMQRT1KzQDrsrpDvHi08nNkRTA6o69Ho5dOaqszZIhNngQ2b21slns07P8sk2te3g3ZVKsBChJGr89oSojyjuXx4xBDO-uDK8uUv8LtzCcOH1jVZfTELnc9tKUtRzoIR0U6CHWzZdQ8W2ERJPrB36aPIwfDGcQAVbzAH_zWQmbQMlSSuwMqg2n4wsPxIwrDhNAYn6Y0rAjGsShflR16pA_82gsBQhbUI7snUxVHrh34SjIQR-ZhVtt2Sc3PNI4yu-potTct0" alt="Sampul Melihat Terang"/>
+                <div class="min-w-0 flex-1"><p class="font-medium text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Melihat Terang</p><p class="text-sm text-[#797979]">Wilbert</p></div>
+                <span class="material-symbols-outlined text-[#CFCBCB] group-hover:text-[#EB6F2D]">arrow_forward</span>
+              </div>
+              <div onclick="goToDetail('arsip')" class="group cursor-pointer flex items-center gap-4 bg-white rounded-[20px] p-4 border border-[#E6E6E6] hover:border-[#EB6F2D]/40 transition-all reveal">
+                <img class="w-14 h-20 object-cover rounded-lg flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEyrs9VmqlwyqqgaFzhgR-cwFvfbsiys2b8-MY8cjoSUYU5kOoIrXW038D-ptFXdjH9D9CShJzAB3hpgKtnhjv0Pcyo8xNoA9uKQlJom4JSQ3kdO7S7LSnKqTH-dXJKPNGOpDc0rE5tJu-w11m40LCnMrD4bpjavHAsp1c_WwkfSTqyJZrualUxpDLBMAdew422K72DBFqBfqTYbXQrO8GSsHxznzgbIGmD4NRIehnF0UrJ8jeU3Renh4DVnPOuKr0bwMWpGwjoS8" alt="Sampul Arsip Nusantara"/>
+                <div class="min-w-0 flex-1"><p class="font-medium text-[#353232] group-hover:text-[#EB6F2D] transition-colors">Arsip Nusantara</p><p class="text-sm text-[#797979]">Wilbert</p></div>
+                <span class="material-symbols-outlined text-[#CFCBCB] group-hover:text-[#EB6F2D]">arrow_forward</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajakan Daftar -->
+    <section class="py-10 sm:py-16 bg-white reveal">
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8">
+        <div class="soft-block px-6 sm:px-10 lg:px-14 py-10 sm:py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="eyebrow">Mulai gratis</span>
+            <h2 class="font-headline text-3xl sm:text-5xl font-medium text-[#353232] leading-tight tracking-[-0.02em]">Simpan bacaan favoritmu. <span class="heading-accent">Daftar gratis</span>.</h2>
+            <p class="text-[#797979] mt-4 max-w-xl">Buat akun WLibra untuk menyimpan favorit, melanjutkan bacaan, dan merapikan koleksi pribadimu.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap">
+            <button onclick="openModal('register-modal')" class="btn-primary px-8 py-4 text-sm inline-flex items-center gap-2">Daftar Gratis <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            <button onclick="goTo('katalog')" class="btn-secondary px-8 py-4 text-sm">Lihat Koleksi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full py-12 sm:py-16 bg-[#F6F6F6] border-t border-[#E6E6E6] mb-16 md:mb-0">
+      <div class="max-w-[1296px] mx-auto px-4 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="brand-mark text-xl"><svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/><path d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/><path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/></svg><span>W<span style="color:#EB6F2D">Libra</span></span></div>
+          <p class="text-sm text-[#797979] leading-relaxed max-w-xs">Ruang baca digital yang hangat untuk menemukan, menyimpan, dan menikmati buku pilihan.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h5 class="text-sm font-semibold text-[#353232] mb-2">Jelajah</h5>
+          <a onclick="goTo('beranda')" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors cursor-pointer">Beranda</a>
+          <a onclick="goTo('katalog')" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors cursor-pointer">Katalog</a>
+          <a onclick="goTo('dashboard')" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors cursor-pointer">Dashboard</a>
+          <a onclick="goTo('tentang')" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors cursor-pointer">Tentang Kami</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h5 class="text-sm font-semibold text-[#353232] mb-2">Bantuan</h5>
+          <a href="pusat-bantuan.html" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors">Pusat Bantuan</a>
+          <a href="kebijakan-privasi.html" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors">Kebijakan Privasi</a>
+          <a href="syarat-ketentuan.html" class="text-sm text-[#797979] hover:text-[#EB6F2D] transition-colors">Syarat &amp; Ketentuan</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h5 class="text-sm font-semibold text-[#353232]">Kontak</h5>
+          <p class="text-sm text-[#797979]">support@perpusdigital.id</p>
+          <p class="text-xs text-[#797979] mt-4">© 2025 WLibra by Wilbertlabs.</p>
+        </div>
+      </div>
+    </footer>
   </main>
+
+  <!-- Mobile Bottom Nav -->
+</div>
+
+<!-- ===== MOBILE BOTTOM NAV (global, always visible) ===== -->
+<nav class="md:hidden fixed bottom-3 left-3 right-3 bg-white/95 backdrop-blur border border-[#E6E6E6] shadow-[0_8px_24px_rgba(53,50,50,0.10)] flex justify-around items-center h-16 z-50 rounded-[24px]">
+  <a id="bn-beranda" onclick="goTo('beranda')" class="bn-item flex flex-col items-center justify-center gap-1 text-[#797979] cursor-pointer">
+    <span class="material-symbols-outlined">home</span>
+    <span class="text-[10px]">Beranda</span>
+  </a>
+  <a id="bn-katalog" onclick="goTo('katalog')" class="bn-item flex flex-col items-center justify-center gap-1 text-[#797979] cursor-pointer">
+    <span class="material-symbols-outlined">library_books</span>
+    <span class="text-[10px]">Koleksi</span>
+  </a>
+  <a id="bn-dashboard" onclick="goTo('dashboard')" class="bn-item flex flex-col items-center justify-center gap-1 text-[#797979] cursor-pointer">
+    <span class="material-symbols-outlined">history</span>
+    <span class="text-[10px]">Dashboard</span>
+  </a>
+</nav>
+
+<!-- ===== PAGE: KATALOG (SEARCH RESULTS) ===== -->
+<div data-page="katalog" class="page-enter">
+  <!-- TopNavBar — identik dengan beranda -->
+  <nav class="site-nav w-full top-0 md:fixed sticky z-50 px-3 sm:px-6 pt-0 md:pt-2">
+    <div class="nav-pill flex items-center justify-between px-4 sm:px-8 py-3 w-full">
+      <div class="flex items-center gap-6 lg:gap-12">
+        <a onclick="goTo('beranda')" class="brand-mark text-xl sm:text-2xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/>
+            <path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/>
+            <path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 font-body text-[15px]">
+          <a onclick="goTo('beranda')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Beranda</a>
+          <a onclick="goTo('katalog')" class="text-[#353232] font-medium border-b-2 border-[#EB6F2D] pb-1 cursor-pointer active:opacity-80 transition-all">Katalog</a>
+          <a onclick="goTo('dashboard')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Dashboard</a>
+          <a onclick="goTo('tentang')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Tentang</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-2 w-64 transition-all focus-within:bg-white focus-within:ring-1 focus-within:ring-primary/20">
+          <span class="material-symbols-outlined text-outline text-sm cursor-pointer" onclick="doSearch(document.getElementById('katalog-search').value.trim())">search</span>
+          <input id="katalog-search" onkeydown="handleSearch(event, 'katalog')" oninput="liveSearch(this.value)" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-2" placeholder="Cari judul atau penulis..." type="text"/>
+        </div>
+        <div class="hidden md:flex items-center gap-2" id="katalog-nav-right">
+          <button onclick="openModal('login-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold text-[#353232] hover:bg-[#F6F6F6] transition-all">Masuk</button>
+          <button onclick="openModal('register-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold bg-[#EB6F2D] text-white hover:bg-[#D85F1F] transition-all">Daftar</button>
+        </div>
+        <!-- Mobile: filter + hamburger -->
+        <button onclick="toggleKatalogFilter()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+          <span class="material-symbols-outlined text-sm">tune</span>
+        </button>
+        <button onclick="toggleMobileMenu('katalog-mobile-menu')" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu dropdown -->
+    <div id="katalog-mobile-menu" class="hidden md:hidden bg-white border-t border-[#E6E6E6] px-4 py-4 space-y-1">
+      <div class="flex items-center bg-surface-container-high rounded-full px-4 py-2 mb-3">
+        <span class="material-symbols-outlined text-outline text-sm">search</span>
+        <input onkeydown="handleSearch(event, 'katalog')" oninput="liveSearch(this.value)" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-2" placeholder="Cari judul atau penulis..." type="text"/>
+      </div>
+      <a onclick="goTo('beranda'); closeMobileMenu('katalog-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">home</span> Beranda</a>
+      <a onclick="goTo('katalog'); closeMobileMenu('katalog-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#353232] font-bold cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">library_books</span> Katalog</a>
+      <a onclick="goTo('dashboard'); closeMobileMenu('katalog-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">dashboard</span> Dashboard</a>
+      <div class="flex gap-2 px-4 pt-3 border-t border-[#E6E6E6] mt-2" id="katalog-mobile-menu-auth">
+        <button onclick="openModal('login-modal'); closeMobileMenu('katalog-mobile-menu')" class="flex-1 py-2 rounded-full font-semibold text-sm text-slate-600 border border-outline-variant hover:bg-surface-container-high transition-all">Masuk</button>
+        <button onclick="openModal('register-modal'); closeMobileMenu('katalog-mobile-menu')" class="flex-1 py-2 rounded-full font-semibold text-sm bg-primary text-on-primary hover:opacity-90 transition-all">Daftar</button>
+      </div>
+    </div>
+    <!-- Mobile filter drawer -->
+    <div id="katalog-filter-drawer" class="filter-panel hidden md:hidden max-h-[70vh] overflow-y-auto">
+      <div class="filter-head flex items-center justify-between gap-3">
+        <div>
+          <p class="filter-kicker">Perpustakaan</p>
+          <h3>Filter Pencarian</h3>
+        </div>
+        <button type="button" onclick="toggleKatalogFilter()" aria-label="Tutup filter" class="w-10 h-10 rounded-full flex items-center justify-center text-[#797979] hover:text-[#EB6F2D] hover:bg-[#FFF8F4] transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Genre</p>
+        <div class="flex flex-col gap-2">
+          <label class="filter-option"><input data-filter-genre type="checkbox" onchange="applyFilters()"/><span>Sastra Klasik</span></label>
+          <label class="filter-option"><input data-filter-genre type="checkbox" onchange="applyFilters()"/><span>Teknologi &amp; Digital</span></label>
+          <label class="filter-option"><input data-filter-genre type="checkbox" onchange="applyFilters()"/><span>Filsafat</span></label>
+          <label class="filter-option"><input data-filter-genre type="checkbox" onchange="applyFilters()"/><span>Sains Populer</span></label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Tahun Terbit</p>
+        <select id="filter-tahun-mobile" onchange="applyFilters()" class="filter-select">
+          <option>Semua Tahun</option><option>2020 - 2024</option><option>2015 - 2019</option><option>Sebelum 2010</option>
+        </select>
+      </div>
+      <button onclick="resetFilters(); toggleKatalogFilter()" class="filter-reset">Reset Filter</button>
+    </div>
+  </nav>
+
+  <div class="max-w-screen-2xl mx-auto flex min-h-screen md:pt-[88px]">
+    <!-- Sidebar Filters -->
+    <aside class="filter-panel hidden lg:flex flex-col h-[calc(100vh-88px)] overflow-y-auto sticky top-[88px] w-80 shrink-0" aria-label="Filter pencarian">
+      <div class="filter-head">
+        <p class="filter-kicker">Perpustakaan</p>
+        <h3>Filter Pencarian</h3>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Genre</p>
+        <div id="genre-filters">
+          <label class="filter-option"><input type="checkbox" onchange="applyFilters()"/><span>Sastra Klasik</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilters()"/><span>Teknologi &amp; Digital</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilters()"/><span>Filsafat</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilters()"/><span>Sains Populer</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilters()"/><span>Sejarah Dunia</span></label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Tahun Terbit</p>
+        <select id="filter-tahun" onchange="applyFilters()" class="filter-select">
+          <option>Semua Tahun</option>
+          <option>2020 - 2024</option>
+          <option>2015 - 2019</option>
+          <option>2010 - 2014</option>
+          <option>Sebelum 2010</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Bahasa</p>
+        <div id="lang-filters">
+          <span onclick="toggleLangFilter(this, 'Indonesia')" class="bg-secondary-container text-on-secondary-container">Indonesia</span>
+          <span onclick="toggleLangFilter(this, 'Inggris')" class="bg-surface-container-high text-on-surface-variant">Inggris</span>
+          <span onclick="toggleLangFilter(this, 'Jepang')" class="bg-surface-container-high text-on-surface-variant">Jepang</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <p class="filter-label">Ketersediaan</p>
+        <label class="filter-option"><input id="filter-tersedia" type="checkbox" onchange="applyFilters()"/><span>Tersedia Sekarang</span></label>
+      </div>
+      <button onclick="resetFilters()" class="filter-reset">Reset Filter</button>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="flex-1 p-4 sm:p-8 md:p-12">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+        <div>
+          <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">Hasil Pencarian</h1>
+          <p class="text-on-surface-variant font-body text-sm sm:text-base">Ditemukan <span class="font-bold text-primary" id="result-count">0</span> buku <span id="result-label">dalam koleksi kami</span></p>
+        </div>
+        <div class="flex items-center gap-4 bg-surface-container-low p-2 rounded-xl self-start sm:self-auto">
+          <span class="text-xs font-bold uppercase tracking-widest pl-2 text-on-surface-variant">Urutkan:</span>
+          <select id="sort-select" onchange="sortBooks()" class="bg-transparent border-none text-sm font-bold focus:ring-0 cursor-pointer">
+            <option>Relevansi</option>
+            <option>Rating Tertinggi</option>
+            <option>Terbaru</option>
+            <option>Populer</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8" id="book-grid">
+        <!-- Book cards rendered by JS -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-center items-center gap-2 mt-16 pb-24 md:pb-8" id="pagination-container">
+        <!-- rendered by JS -->
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== PAGE: DETAIL BUKU ===== -->
+<div data-page="detail" class="page-enter">
+  <header class="w-full top-0 sticky z-50 bg-white backdrop-blur-md bg-opacity-90 shadow-sm">
+    <nav class="flex items-center justify-between px-4 sm:px-8 py-4 w-full max-w-screen-2xl mx-auto gap-3">
+      <div class="flex items-center gap-4 sm:gap-12">
+        <a onclick="goTo('beranda')" class="brand-mark text-xl sm:text-2xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/>
+            <path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/>
+            <path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <div class="hidden md:flex gap-8 items-center font-serif tracking-tight">
+          <a onclick="goTo('beranda')" class="text-[#353232] border-b-2 border-[#EB6F2D] pb-1 cursor-pointer">Beranda</a>
+          <a onclick="goTo('katalog')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors cursor-pointer">Koleksi</a>
+          <a onclick="goTo('dashboard')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors cursor-pointer">Dashboard</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative hidden lg:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container text-lg">search</span>
+          <input onkeydown="handleSearch(event)" class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-2 text-sm w-56 focus:ring-1 focus:ring-primary/20" placeholder="Cari judul, penulis..." type="text"/>
+        </div>
+        <div class="hidden md:flex items-center gap-3" id="detail-nav-right">
+          <button onclick="openModal('login-modal')" class="text-slate-600 font-serif tracking-tight hover:text-[#EB6F2D] transition-colors text-sm">Masuk</button>
+          <button onclick="openModal('register-modal')" class="bg-primary text-on-primary px-4 py-2 rounded-full font-serif tracking-tight text-sm">Daftar</button>
+        </div>
+        <button onclick="goTo('beranda')" class="md:hidden flex items-center justify-center w-9 h-9 rounded-full hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-screen-2xl mx-auto px-4 sm:px-8 py-8 sm:py-12 md:py-20 pb-24 md:pb-20">
+    <!-- Breadcrumb -->
+    <nav class="hidden sm:flex gap-2 mb-8 text-xs font-medium uppercase tracking-widest text-on-surface-variant">
+      <a onclick="goTo('beranda')" class="hover:text-primary cursor-pointer">Beranda</a>
+      <span>/</span>
+      <a onclick="goTo('katalog')" class="hover:text-primary cursor-pointer">Koleksi</a>
+      <span>/</span>
+      <span class="text-primary" id="detail-breadcrumb">Lentera di Balik Kabut</span>
+    </nav>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
+      <!-- Book Cover -->
+      <div class="md:col-span-5 lg:col-span-4 max-w-xs mx-auto w-full md:max-w-none">
+        <div class="relative group">
+          <div class="absolute inset-0 bg-primary/5 rounded-xl blur-2xl transform translate-y-4 scale-95 transition-transform group-hover:scale-100"></div>
+          <img class="relative w-full aspect-[2/3] object-cover rounded-xl shadow-2xl transition-transform duration-500 group-hover:-translate-y-2" id="detail-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdtgd6cJqtk7jBnuaFkiLKH9jlggNgju-XsodyAQCfd4hgpH-tFAQXhXpB09mOjlMfPiLi3Jplg4iHqvuaTo87hzZTOQ_9NOFmKvh7WIsX2H85EOH1FOkPCzAGYpU17ehnst3yNbgg7RteKjxBZzy9ORIXyHoS4fx4a9M7dCU354si1NdWHxfLGYlUQTJha7DUlACdQZkEybwn_JtVcRwu8cMNR8--Qz8m5k1nQ9dffn9Q4EGH9k6uAh-1nwUleX_ZzZINJ2IU8ns" alt="detail buku"/>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3">
+          <div class="bg-surface-container-low p-3 rounded-lg text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Halaman</span>
+            <span class="text-base font-headline font-medium" id="detail-halaman">432</span>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-lg text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Bahasa</span>
+            <span class="text-base font-headline font-medium">IND</span>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-lg text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Terbit</span>
+            <span class="text-base font-headline font-medium" id="detail-tahun">2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="md:col-span-7 lg:col-span-8 flex flex-col gap-6 sm:gap-8">
+        <div>
+          <h1 id="detail-title" class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-headline font-medium leading-tight mb-3 sm:mb-4 tracking-tighter">Lentera di Balik Kabut</h1>
+          <p id="detail-author" class="text-lg sm:text-xl md:text-2xl text-on-surface-variant font-body">Karya <span class="text-primary font-bold">Wilbert</span></p>
+        </div>
+
+        <!-- Rating -->
+        <div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col sm:flex-row gap-10 items-center">
+          <div class="text-center">
+            <div class="text-6xl font-headline font-medium text-primary">4.8</div>
+            <div class="flex justify-center text-tertiary my-2">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+            </div>
+            <p class="text-xs text-on-surface-variant font-bold uppercase">1,240 Ulasan</p>
+          </div>
+          <div class="flex-1 w-full space-y-2">
+            <div class="flex items-center gap-4"><span class="text-xs font-bold w-4">5</span><div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary-container w-[85%]"></div></div><span class="text-xs text-on-surface-variant w-8 text-right">85%</span></div>
+            <div class="flex items-center gap-4"><span class="text-xs font-bold w-4">4</span><div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary-container w-[10%]"></div></div><span class="text-xs text-on-surface-variant w-8 text-right">10%</span></div>
+            <div class="flex items-center gap-4"><span class="text-xs font-bold w-4">3</span><div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary-container w-[3%]"></div></div><span class="text-xs text-on-surface-variant w-8 text-right">3%</span></div>
+            <div class="flex items-center gap-4"><span class="text-xs font-bold w-4">2</span><div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary-container w-[1%]"></div></div><span class="text-xs text-on-surface-variant w-8 text-right">1%</span></div>
+            <div class="flex items-center gap-4"><span class="text-xs font-bold w-4">1</span><div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary-container w-[1%]"></div></div><span class="text-xs text-on-surface-variant w-8 text-right">1%</span></div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3 sm:gap-4">
+          <button onclick="mulaiMembaca()" class="bg-secondary text-on-secondary px-6 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg flex items-center gap-2 sm:gap-3 hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined">menu_book</span> Baca Sekarang
+          </button>
+          <button id="detail-fav-btn" data-fav="0" onclick="toggleDetailFav(this)" class="border-2 border-outline-variant text-primary px-6 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg flex items-center gap-2 sm:gap-3 hover:bg-surface-container-low transition-all">
+            <span class="material-symbols-outlined">favorite</span> <span class="fav-label">Favorit</span>
+          </button>
+          <button onclick="shareBook()" class="aspect-square w-12 sm:w-14 flex items-center justify-center border-2 border-outline-variant rounded-full hover:bg-surface-container-low transition-all">
+            <span class="material-symbols-outlined">share</span>
+          </button>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-1.5 bg-secondary-container text-on-secondary-container text-sm font-bold rounded-full">Best Seller</span>
+          <span class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant text-sm font-bold rounded-full">E-Book</span>
+          <span class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant text-sm font-bold rounded-full">Audiobook</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Tabs -->
+    <div class="mt-12 sm:mt-20">
+      <div class="flex gap-6 sm:gap-12 border-b border-surface-container-high mb-8 sm:mb-12 overflow-x-auto whitespace-nowrap">
+        <button onclick="switchTab(this, 'tab-ringkasan')" class="tab-btn pb-4 sm:pb-6 border-b-2 border-primary font-serif text-lg sm:text-2xl font-bold px-1 sm:px-2">Ringkasan</button>
+        <button onclick="switchTab(this, 'tab-ulasan')" class="tab-btn pb-4 sm:pb-6 text-on-surface-variant hover:text-primary font-serif text-lg sm:text-2xl font-medium px-1 sm:px-2 transition-colors border-b-2 border-transparent">Ulasan</button>
+        <button onclick="switchTab(this, 'tab-serupa')" class="tab-btn pb-4 sm:pb-6 text-on-surface-variant hover:text-primary font-serif text-lg sm:text-2xl font-medium px-1 sm:px-2 transition-colors border-b-2 border-transparent">Buku Serupa</button>
+      </div>
+
+      <!-- Tab: Ringkasan -->
+      <div class="tab-content active" id="tab-ringkasan">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-16">
+          <div class="lg:col-span-8 space-y-8">
+            <p id="detail-desc" class="text-xl leading-relaxed text-on-surface/90 font-body first-letter:text-5xl first-letter:font-serif first-letter:font-bold first-letter:mr-3 first-letter:float-left">Dalam sebuah desa yang dikelilingi kabut abadi, seorang pemuda menemukan sebuah lentera tua yang konon dapat menerangi masa depan. Namun, setiap kali lentera itu menyala, sepotong memori dari masa lalunya menghilang selamanya.</p>
+            <p class="text-xl leading-relaxed text-on-surface/90 font-body">Wilbert mengeksplorasi tema pengorbanan, identitas, dan waktu dengan gaya bahasa yang puitis namun tajam. Melalui narasi yang mengalir, pembaca diajak untuk mempertanyakan apakah kita benar-benar ingin mengetahui apa yang menanti di depan.</p>
+          </div>
+          <div class="lg:col-span-4 space-y-6">
+            <h3 class="font-serif text-3xl font-bold">Detail Tambahan</h3>
+            <div class="space-y-4">
+              <div class="flex justify-between border-b border-surface-container-high pb-4"><span class="text-on-surface-variant">Penerbit</span><span class="font-bold">Wilbertlabs</span></div>
+              <div class="flex justify-between border-b border-surface-container-high pb-4"><span class="text-on-surface-variant">Format</span><span class="font-bold">Hardcover, Digital</span></div>
+              <div class="flex justify-between border-b border-surface-container-high pb-4"><span class="text-on-surface-variant">Berat</span><span class="font-bold">0.55 kg</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Ulasan -->
+      <div class="tab-content" id="tab-ulasan">
+        <div class="space-y-8 max-w-3xl">
+          <!-- Review Form -->
+          <div class="bg-surface-container-lowest p-8 rounded-xl">
+            <h3 class="font-serif text-2xl font-bold mb-6">Tulis Ulasan</h3>
+            <div class="flex gap-2 mb-4" id="star-rating">
+              <span onclick="setRating(1)" class="material-symbols-outlined text-3xl cursor-pointer text-outline hover:text-tertiary transition-colors">star</span>
+              <span onclick="setRating(2)" class="material-symbols-outlined text-3xl cursor-pointer text-outline hover:text-tertiary transition-colors">star</span>
+              <span onclick="setRating(3)" class="material-symbols-outlined text-3xl cursor-pointer text-outline hover:text-tertiary transition-colors">star</span>
+              <span onclick="setRating(4)" class="material-symbols-outlined text-3xl cursor-pointer text-outline hover:text-tertiary transition-colors">star</span>
+              <span onclick="setRating(5)" class="material-symbols-outlined text-3xl cursor-pointer text-outline hover:text-tertiary transition-colors">star</span>
+            </div>
+            <textarea id="review-text" rows="4" placeholder="Bagikan pengalaman membaca Anda..." class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-1 focus:ring-primary/20 resize-none mb-4"></textarea>
+            <button onclick="submitReview()" class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all">Kirim Ulasan</button>
+          </div>
+          <!-- Existing Reviews -->
+          <div id="reviews-list" class="space-y-6">
+            <div class="bg-surface-container-lowest p-6 rounded-xl">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container">P1</div>
+                <div>
+                  <p class="font-bold text-sm">Pembaca 1</p>
+                  <div class="flex text-tertiary"><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span></div>
+                </div>
+              </div>
+              <p class="text-sm text-on-surface-variant leading-relaxed">Salah satu buku terbaik yang pernah saya baca! Gaya penulisan Wilbert sangat memukau dan alur ceritanya tidak mudah ditebak.</p>
+            </div>
+            <div class="bg-surface-container-lowest p-6 rounded-xl">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-on-tertiary-fixed">P2</div>
+                <div>
+                  <p class="font-bold text-sm">Pembaca 2</p>
+                  <div class="flex text-tertiary"><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1">star</span><span class="material-symbols-outlined text-sm">star</span></div>
+                </div>
+              </div>
+              <p class="text-sm text-on-surface-variant leading-relaxed">Tema yang diusung sangat relevan dan dalam. Sedikit lambat di bagian tengah, namun ending-nya sangat memuaskan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Buku Serupa -->
+      <div class="tab-content" id="tab-serupa">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8" id="tab-serupa-grid">
+          <div onclick="showToast('Membuka detail buku...', 'auto_stories')" class="group cursor-pointer">
+            <div class="relative mb-4 overflow-hidden rounded-lg shadow-sm group-hover:shadow-xl transition-all duration-500">
+              <img class="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdjd77bBpCUtyXk4fK_iVw6Av0BtSBS3Hif71FoAjvp7sugZ1_4InRjER2b-G-jHoQq1iY5XVF4dxrQ33yHXaOXQVO3ODW1kyKymZBIE7zurBXC9dYMR0CPj5ORl2SOWh2IDdeVsU_fuWBNWnprQgmxHselbl4LKbXbfnta4UjVoaBGZU481JXn7P2To2fIBUUWyOtI1t0sUk9OqSIesQW0e8pOmojaKtoTL4HESHSbRXro5WEXRui8bHVHPZ7U2rmU_-cbcE" alt="buku"/>
+            </div>
+            <h4 class="font-serif text-lg font-bold group-hover:text-[#EB6F2D] transition-colors">Bayang Terakhir</h4>
+            <p class="text-sm text-on-surface-variant">Wilbert</p>
+          </div>
+          <div onclick="showToast('Membuka detail buku...', 'auto_stories')" class="group cursor-pointer">
+            <div class="relative mb-4 overflow-hidden rounded-lg shadow-sm group-hover:shadow-xl transition-all duration-500">
+              <img class="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWttoKn-UsqdIMwOL2BhgSyUzL4zE1WayQ5PkuVsyAye4wPHNHjT-fOcsmmD3dVbpgisnt32JLlY9h6ryGI-32aspvCi89sA8z3b2p605PcJacn1ELe1oQjBfRc_8GiOOrXMVgIt5PAU4TjEwZM3APCaQ_YhcsGEE4Hnui-V1r1M3P6lOPpk6Lvi65Tn0oRwHl7AhhqqfzpBiOWYbL_DFCmP8DjKZYS1kEjkuZmnt8hMhMJy2-CXwNG_hpzWwVqG2XqkSVX-WqyQ" alt="buku"/>
+            </div>
+            <h4 class="font-serif text-lg font-bold group-hover:text-[#EB6F2D] transition-colors">Lentera di Ujung Malam</h4>
+            <p class="text-sm text-on-surface-variant">Wilbert</p>
+          </div>
+          <div onclick="showToast('Membuka detail buku...', 'auto_stories')" class="group cursor-pointer">
+            <div class="relative mb-4 overflow-hidden rounded-lg shadow-sm group-hover:shadow-xl transition-all duration-500">
+              <img class="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-vTqUcAB_FzipmiLhW1bE8Ik1cQxNEbejEOR5_VOBgdz9ZezQTGZ9zl89G2JDZuiexUG5mH2i_WBulA1_GOzLnaqGN_LmlLZqpsesMBpE6NXk_fk8wVP5KIYjmmo1LYHKWlUpTDleFDO_e8FsQkx095YVd67jBWJtlcNvdtYh7kA7GCwooiObb_d2ChNs1b_nFPDQqOpa7YEA3KtN7SA5lp-qdItq2oZ4vUKbIPkEHyAYsL8hZE6CmTX4g8xctNNUba7NA4u4sV8" alt="buku"/>
+            </div>
+            <h4 class="font-serif text-lg font-bold group-hover:text-[#EB6F2D] transition-colors">Senyap di Batavia</h4>
+            <p class="text-sm text-on-surface-variant">Wilbert</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== PAGE: DASHBOARD ===== -->
+<div data-page="dashboard" class="page-enter">
+  <div class="flex min-h-screen">
+    <!-- Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 bg-white border-r border-[#E6E6E6] px-4 py-8 sticky top-0 h-screen">
+      <a onclick="goTo('beranda')" class="brand-mark text-xl px-4 mb-10 cursor-pointer" aria-label="WLibra beranda"><svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/><path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/><path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/></svg><span>W<span style="color:#EB6F2D">Libra</span></span></a>
+      <nav class="flex flex-col gap-1 flex-1">
+        <a onclick="setDashNav(this,'dash-beranda')" class="sidebar-link active-nav flex items-center gap-3 px-4 py-3 rounded-md transition-all cursor-pointer">
+          <span class="material-symbols-outlined">home</span><span class="text-sm">Beranda</span>
+        </a>
+        <a onclick="setDashNav(this,'dash-koleksi')" class="sidebar-link flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer">
+          <span class="material-symbols-outlined">library_books</span><span class="text-sm">Koleksi Saya</span>
+        </a>
+        <a onclick="setDashNav(this,'dash-riwayat')" class="sidebar-link flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer">
+          <span class="material-symbols-outlined">history</span><span class="text-sm">Riwayat Baca</span>
+        </a>
+        <a onclick="setDashNav(this,'dash-favorit')" class="sidebar-link flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer">
+          <span class="material-symbols-outlined">favorite</span><span class="text-sm">Favorit</span>
+        </a>
+        <div class="mt-auto">
+          <a onclick="goTo('katalog')" class="flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer mt-1">
+            <span class="material-symbols-outlined">library_books</span><span class="text-sm">Jelajahi Katalog</span>
+          </a>
+          <a onclick="setDashNav(this,'dash-pengaturan')" class="sidebar-link flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer">
+            <span class="material-symbols-outlined">settings</span><span class="text-sm">Pengaturan</span>
+          </a>
+          <a onclick="handleLogout()" class="flex items-center gap-3 text-slate-600 hover:bg-[#F0EFEE] px-4 py-3 rounded-md transition-all cursor-pointer mt-1">
+            <span class="material-symbols-outlined">logout</span><span class="text-sm">Keluar</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 min-h-screen overflow-y-auto">
+      <header class="w-full sticky top-0 z-50 bg-white bg-opacity-90 backdrop-blur-md px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between border-b border-[#E6E6E6] gap-3">
+        <div class="flex items-center gap-4 sm:gap-8 min-w-0 flex-1">
+          <!-- Back button mobile only -->
+          <button onclick="goTo('beranda')" class="md:hidden flex items-center justify-center w-9 h-9 rounded-full hover:bg-surface-container-high transition-colors flex-shrink-0">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+          </button>
+          <h2 id="dash-title" class="text-lg sm:text-2xl font-headline font-medium text-primary truncate">Dashboard</h2>
+          <div class="hidden lg:flex items-center bg-surface-container-high px-4 py-2 rounded-full w-72">
+            <span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+            <input id="nav-search-dash" onkeydown="handleSearch(event)" class="bg-transparent border-none focus:ring-0 text-sm font-body w-full" placeholder="Cari buku atau arsip..." type="text"/>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+          <button onclick="showToast('Tidak ada notifikasi baru', 'notifications')" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-on-surface text-sm sm:text-base">notifications</span>
+          </button>
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-surface-container-highest bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container text-sm" id="dash-avatar">
+            ?
+          </div>
+        </div>
+      </header>
+      <!-- Mobile tab nav for dashboard -->
+      <div class="md:hidden flex overflow-x-auto hide-scrollbar bg-white border-b border-[#E6E6E6] px-2">
+        <button id="dtab-beranda" onclick="setDashNav(null,'dash-beranda')" class="dash-mobile-tab flex-shrink-0 flex items-center gap-1 px-3 py-3 text-xs font-bold text-[#353232] border-b-2 border-[#EB6F2D]">
+          <span class="material-symbols-outlined text-sm">home</span> Beranda
+        </button>
+        <button id="dtab-koleksi" onclick="setDashNav(null,'dash-koleksi')" class="dash-mobile-tab flex-shrink-0 flex items-center gap-1 px-3 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-[#353232]">
+          <span class="material-symbols-outlined text-sm">library_books</span> Koleksi
+        </button>
+        <button id="dtab-riwayat" onclick="setDashNav(null,'dash-riwayat')" class="dash-mobile-tab flex-shrink-0 flex items-center gap-1 px-3 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-[#353232]">
+          <span class="material-symbols-outlined text-sm">history</span> Riwayat
+        </button>
+        <button id="dtab-favorit" onclick="setDashNav(null,'dash-favorit')" class="dash-mobile-tab flex-shrink-0 flex items-center gap-1 px-3 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-[#353232]">
+          <span class="material-symbols-outlined text-sm">favorite</span> Favorit
+        </button>
+        <button id="dtab-pengaturan" onclick="setDashNav(null,'dash-pengaturan')" class="dash-mobile-tab flex-shrink-0 flex items-center gap-1 px-3 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-[#353232]">
+          <span class="material-symbols-outlined text-sm">settings</span> Setelan
+        </button>
+      </div>
+
+      <section class="max-w-screen-2xl mx-auto px-4 sm:px-8 pb-24 md:pb-20">
+        <!-- Dashboard Sub-pages -->
+        <div id="dash-beranda" class="dash-section">
+          <!-- Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 mt-6 sm:mt-8 mb-10 sm:mb-16">
+            <div class="bg-primary text-white p-6 sm:p-8 rounded-lg flex flex-row sm:flex-col justify-between sm:h-48 relative overflow-hidden gap-4">
+              <div class="z-10"><span class="text-xs uppercase tracking-widest font-bold opacity-70">Selesai Dibaca</span><h3 id="stat-selesai" class="text-4xl sm:text-5xl font-headline font-medium mt-1 sm:mt-2">0</h3></div>
+              <div class="absolute -right-4 -bottom-4 opacity-20"><span class="material-symbols-outlined text-8xl">auto_stories</span></div>
+              <p class="z-10 text-sm self-end sm:self-auto" id="stat-selesai-sub">Mulai membaca buku pertama Anda!</p>
+            </div>
+            <div class="bg-secondary text-white p-6 sm:p-8 rounded-lg flex flex-row sm:flex-col justify-between sm:h-48 relative overflow-hidden gap-4">
+              <div class="z-10"><span class="text-xs uppercase tracking-widest font-bold opacity-70">Waktu Membaca</span><h3 id="stat-waktu" class="text-4xl sm:text-5xl font-headline font-medium mt-1 sm:mt-2">0<span class="text-xl ml-1">jam</span></h3></div>
+              <div class="absolute -right-4 -bottom-4 opacity-20"><span class="material-symbols-outlined text-8xl">schedule</span></div>
+              <p class="z-10 text-sm self-end sm:self-auto" id="stat-waktu-sub">Belum ada sesi membaca</p>
+            </div>
+            <div class="bg-surface-container-low p-6 sm:p-8 rounded-lg flex flex-row sm:flex-col justify-between sm:h-48 border border-outline-variant/10 gap-4">
+              <div><span class="text-xs uppercase tracking-widest font-bold text-on-surface-variant">Badge Kurator</span><h3 id="stat-badge" class="text-xl sm:text-2xl font-headline font-medium mt-1 sm:mt-2 text-on-surface">Pemula</h3></div>
+              <div class="flex -space-x-2 self-end sm:self-auto" id="stat-badge-icons">
+                <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant text-xs border-2 border-surface-container-low"><span class="material-symbols-outlined text-sm">lock</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Reading Progress -->
+            <div class="lg:col-span-8 space-y-8">
+              <div class="flex items-center justify-between">
+                <h4 class="text-2xl font-headline font-medium">Sedang Dibaca</h4>
+                <button onclick="setDashNav(null,'dash-riwayat')" class="text-[#EB6F2D] font-semibold text-sm hover:underline">Lihat Semua</button>
+              </div>
+              <div id="sedang-dibaca-container">
+                <!-- Diisi oleh JS: kosong untuk user baru -->
+                <div class="flex flex-col items-center justify-center py-12 text-center bg-surface-container-lowest rounded-xl">
+                  <span class="material-symbols-outlined text-5xl text-on-surface-variant/40 mb-4">menu_book</span>
+                  <p class="font-headline font-medium text-lg text-on-surface-variant">Belum ada buku yang sedang dibaca</p>
+                  <p class="text-sm text-on-surface-variant/60 mt-2 mb-6">Mulai perjalanan membaca Anda dari katalog kami</p>
+                  <button onclick="goTo('katalog')" class="bg-primary text-on-primary px-6 py-2 rounded-full font-bold text-sm hover:opacity-90 transition-all">Jelajahi Katalog</button>
+                </div>
+              </div>
+
+              <!-- Recommendation -->
+              <div class="bg-surface-container-high p-6 sm:p-8 rounded-lg flex flex-col sm:flex-row items-center gap-6 sm:gap-8 mt-8">
+                <div class="sm:w-2/3">
+                  <h4 class="text-xl sm:text-2xl font-headline font-medium leading-tight">Temukan Kedalaman Baru dalam Kurasi Pekan Ini</h4>
+                  <p class="mt-3 text-on-surface-variant text-sm leading-relaxed">Berdasarkan minat baca Anda, kami menyarankan "Senyap di Batavia" oleh Wilbert.</p>
+                  <button onclick="goToDetail('arsip')" class="mt-4 sm:mt-6 bg-primary text-on-primary px-6 sm:px-8 py-3 rounded-full font-bold text-sm hover:bg-primary-container transition-colors">Mulai Menjelajah</button>
+                </div>
+                <div class="sm:w-1/3 flex justify-center">
+                  <img class="w-28 sm:w-32 h-40 sm:h-44 object-cover rounded shadow-xl rotate-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-vTqUcAB_FzipmiLhW1bE8Ik1cQxNEbejEOR5_VOBgdz9ZezQTGZ9zl89G2JDZuiexUG5mH2i_WBulA1_GOzLnaqGN_LmlLZqpsesMBpE6NXk_fk8wVP5KIYjmmo1LYHKWlUpTDleFDO_e8FsQkx095YVd67jBWJtlcNvdtYh7kA7GCwooiObb_d2ChNs1b_nFPDQqOpa7YEA3KtN7SA5lp-qdItq2oZ4vUKbIPkEHyAYsL8hZE6CmTX4g8xctNNUba7NA4u4sV8" alt="buku"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="lg:col-span-4">
+              <div class="bg-surface-container-low p-8 rounded-lg border border-outline-variant/10">
+                <h4 class="text-xl font-headline font-medium mb-8">Aktivitas Terkini</h4>
+                <div id="aktivitas-list" class="space-y-6">
+                  <!-- Diisi oleh JS -->
+                  <div class="flex flex-col items-center justify-center py-8 text-center">
+                    <span class="material-symbols-outlined text-4xl text-on-surface-variant/30 mb-3">history</span>
+                    <p class="text-sm text-on-surface-variant">Belum ada aktivitas.</p>
+                    <p class="text-xs text-on-surface-variant/60 mt-1">Mulai membaca untuk melihat riwayat aktivitas di sini.</p>
+                  </div>
+                </div>
+                <button onclick="setDashNav(null,'dash-riwayat')" class="w-full mt-10 py-3 rounded-lg bg-surface-container-high text-xs font-bold uppercase tracking-widest text-on-surface hover:bg-surface-container-highest transition-colors">Lihat Seluruh Riwayat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Koleksi Saya -->
+        <div id="dash-koleksi" class="dash-section hidden mt-8">
+          <h3 class="font-serif text-3xl font-bold mb-8">Koleksi Saya</h3>
+          <div id="dash-koleksi-list" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <!-- Diisi oleh JS -->
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+              <span class="material-symbols-outlined text-5xl text-on-surface-variant/30 mb-4">library_books</span>
+              <p class="font-headline font-medium text-xl text-on-surface-variant">Koleksi masih kosong</p>
+              <p class="text-sm text-on-surface-variant/60 mt-2 mb-6">Tambahkan buku ke favorit untuk membangun koleksi Anda</p>
+              <button onclick="goTo('katalog')" class="px-8 py-3 bg-primary text-on-primary rounded-full font-bold text-sm hover:opacity-90 transition-all">Mulai Mengoleksi</button>
+            </div>
+          </div>
+          <div class="mt-8">
+            <button onclick="goTo('katalog')" class="px-8 py-3 border-2 border-primary text-primary rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-all">Jelajahi Lebih Banyak Buku</button>
+          </div>
+        </div>
+
+        <!-- Riwayat Baca -->
+        <div id="dash-riwayat" class="dash-section hidden mt-8">
+          <h3 class="font-serif text-3xl font-bold mb-8">Riwayat Baca</h3>
+          <div id="dash-riwayat-list" class="space-y-4">
+            <!-- Diisi oleh JS -->
+            <div class="flex flex-col items-center justify-center py-16 text-center bg-surface-container-lowest rounded-xl">
+              <span class="material-symbols-outlined text-5xl text-on-surface-variant/30 mb-4">auto_stories</span>
+              <p class="font-headline font-medium text-xl text-on-surface-variant">Riwayat masih kosong</p>
+              <p class="text-sm text-on-surface-variant/60 mt-2 mb-6">Buku yang Anda baca akan muncul di sini</p>
+              <button onclick="goTo('katalog')" class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-bold text-sm hover:opacity-90 transition-all">Mulai Membaca</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorit -->
+        <div id="dash-favorit" class="dash-section hidden mt-8">
+          <h3 class="font-serif text-3xl font-bold mb-8">Koleksi Favorit</h3>
+          <div id="dash-favorit-list" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <p class="text-on-surface-variant col-span-full text-sm">Belum ada buku favorit. Tambahkan buku ke favorit dari halaman koleksi.</p>
+          </div>
+        </div>
+
+        <!-- Pengaturan -->
+        <div id="dash-pengaturan" class="dash-section hidden mt-8">
+          <h3 class="font-serif text-3xl font-bold mb-8">Pengaturan Akun</h3>
+          <div class="max-w-xl space-y-6">
+
+            <!-- Profil -->
+            <div class="bg-surface-container-lowest p-8 rounded-xl">
+              <h4 class="font-bold mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-[#EB6F2D]">person</span> Profil</h4>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Nama Lengkap</label>
+                  <input id="setting-nama" type="text" value="" placeholder="Nama Anda" class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Email</label>
+                  <input id="setting-email" type="email" value="" placeholder="email@anda.com" class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Bio Singkat</label>
+                  <textarea id="setting-bio" rows="3" placeholder="Tulis sedikit tentang diri Anda..." class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors resize-none">Pecinta sastra dan kurator buku digital.</textarea>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 mt-6">
+                <button onclick="simpanProfil()" class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all">Simpan Perubahan</button>
+                <button onclick="resetProfil()" class="text-on-surface-variant text-sm font-semibold hover:text-primary transition-colors px-4 py-3">Reset</button>
+              </div>
+            </div>
+
+            <!-- Ganti Password -->
+            <div class="bg-surface-container-lowest p-8 rounded-xl">
+              <h4 class="font-bold mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-[#EB6F2D]">lock</span> Ganti Kata Sandi</h4>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Kata Sandi Saat Ini</label>
+                  <input id="setting-pw-lama" type="password" placeholder="••••••••" class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Kata Sandi Baru</label>
+                  <input id="setting-pw-baru" type="password" placeholder="Min. 8 karakter" class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors"/>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Konfirmasi Kata Sandi Baru</label>
+                  <input id="setting-pw-konfirm" type="password" placeholder="Ulangi kata sandi baru" class="w-full bg-surface-container-low border border-transparent focus:border-secondary focus:ring-0 rounded-xl px-4 py-3 text-sm transition-colors"/>
+                </div>
+              </div>
+              <button onclick="gantiPassword()" class="mt-6 bg-primary text-on-primary px-8 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all">Perbarui Kata Sandi</button>
+            </div>
+
+            <!-- Notifikasi -->
+            <div class="bg-surface-container-lowest p-8 rounded-xl">
+              <h4 class="font-bold mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-[#EB6F2D]">notifications</span> Notifikasi</h4>
+              <div class="space-y-5">
+                <label class="flex items-center justify-between cursor-pointer group">
+                  <div>
+                    <span class="text-sm font-semibold block">Rekomendasi buku baru</span>
+                    <span class="text-xs text-on-surface-variant">Dapatkan rekomendasi berdasarkan selera baca Anda</span>
+                  </div>
+                  <div onclick="toggleNotif(this)" class="relative w-12 h-6 rounded-full bg-secondary cursor-pointer transition-colors flex-shrink-0 ml-4" data-on="true">
+                    <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform translate-x-6"></div>
+                  </div>
+                </label>
+                <div class="border-t border-surface-container-high"></div>
+                <label class="flex items-center justify-between cursor-pointer group">
+                  <div>
+                    <span class="text-sm font-semibold block">Pengingat membaca harian</span>
+                    <span class="text-xs text-on-surface-variant">Notifikasi untuk menjaga konsistensi membaca</span>
+                  </div>
+                  <div onclick="toggleNotif(this)" class="relative w-12 h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors flex-shrink-0 ml-4" data-on="false">
+                    <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform"></div>
+                  </div>
+                </label>
+                <div class="border-t border-surface-container-high"></div>
+                <label class="flex items-center justify-between cursor-pointer group">
+                  <div>
+                    <span class="text-sm font-semibold block">Update dari penulis diikuti</span>
+                    <span class="text-xs text-on-surface-variant">Notifikasi saat penulis favorit merilis karya baru</span>
+                  </div>
+                  <div onclick="toggleNotif(this)" class="relative w-12 h-6 rounded-full bg-secondary cursor-pointer transition-colors flex-shrink-0 ml-4" data-on="true">
+                    <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform translate-x-6"></div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Zona Bahaya -->
+            <div class="bg-surface-container-lowest p-8 rounded-xl border border-error/20">
+              <h4 class="font-bold mb-2 flex items-center gap-2 text-error"><span class="material-symbols-outlined">warning</span> Zona Bahaya</h4>
+              <p class="text-xs text-on-surface-variant mb-6">Tindakan berikut bersifat permanen dan tidak dapat dibatalkan.</p>
+              <button onclick="konfirmasiHapusAkun()" class="border-2 border-error text-error px-8 py-3 rounded-full font-bold text-sm hover:bg-error hover:text-white transition-all">Hapus Akun Saya</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ===== PAGE: TENTANG ===== -->
+<div data-page="tentang" class="page-enter">
+  <!-- Navbar identik beranda -->
+  <nav class="site-nav w-full top-0 md:fixed sticky z-50 px-3 sm:px-6 pt-0 md:pt-2">
+    <div class="nav-pill flex items-center justify-between px-4 sm:px-8 py-3 w-full">
+      <div class="flex items-center gap-6 lg:gap-12">
+        <a onclick="goTo('beranda')" class="brand-mark text-xl sm:text-2xl cursor-pointer" aria-label="WLibra beranda">
+          <svg class="brand-lantern" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.7-.9 3.2-2.3 4l.8 6.8c.1.7-.5 1.2-1.1 1.2H10c-.7 0-1.2-.6-1.1-1.2l.8-6.8A4.5 4.5 0 0 1 7.5 7.5C7.5 5 9.5 3 12 3Z" stroke="#353232" stroke-width="1.4"/>
+            <path class="lantern-glow" d="M12 6.2a2.2 2.2 0 0 0-1.2 4c.4.3.7.8.7 1.3V13h1V11.5c0-.5.3-1 .7-1.3A2.2 2.2 0 0 0 12 6.2Z" fill="#EB6F2D"/>
+            <path d="M9 17.5h6M9.5 20h5" stroke="#353232" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>W<span style="color:#EB6F2D">Libra</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 font-body text-[15px]">
+          <a onclick="goTo('beranda')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Beranda</a>
+          <a onclick="goTo('katalog')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Katalog</a>
+          <a onclick="goTo('dashboard')" class="text-slate-600 hover:text-[#EB6F2D] transition-colors duration-300 cursor-pointer">Dashboard</a>
+          <a onclick="goTo('tentang')" class="text-[#353232] border-b-2 border-[#EB6F2D] pb-1 cursor-pointer">Tentang</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-2 w-64 transition-all focus-within:bg-white focus-within:ring-1 focus-within:ring-primary/20">
+          <span class="material-symbols-outlined text-outline text-sm cursor-pointer" onclick="doSearch(document.getElementById('tentang-search').value.trim())">search</span>
+          <input id="tentang-search" onkeydown="handleSearch(event)" oninput="liveSearch(this.value)" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-2" placeholder="Cari judul atau penulis..." type="text"/>
+        </div>
+        <div class="hidden md:flex items-center gap-2" id="tentang-nav-right">
+          <button onclick="openModal('login-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold text-[#353232] hover:bg-[#F6F6F6] transition-all">Masuk</button>
+          <button onclick="openModal('register-modal')" class="px-5 py-2.5 rounded-full font-label text-sm font-semibold bg-[#EB6F2D] text-white hover:bg-[#D85F1F] transition-all">Daftar</button>
+        </div>
+        <button onclick="toggleMobileMenu('tentang-mobile-menu')" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="tentang-mobile-menu" class="hidden md:hidden bg-white border-t border-[#E6E6E6] px-4 py-4 space-y-1">
+      <a onclick="goTo('beranda'); closeMobileMenu('tentang-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">home</span> Beranda</a>
+      <a onclick="goTo('katalog'); closeMobileMenu('tentang-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">library_books</span> Katalog</a>
+      <a onclick="goTo('dashboard'); closeMobileMenu('tentang-mobile-menu')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 cursor-pointer hover:bg-surface-container-low"><span class="material-symbols-outlined text-sm">dashboard</span> Dashboard</a>
+      <div class="flex gap-2 px-4 pt-3 border-t border-[#E6E6E6] mt-2" id="tentang-mobile-menu-auth">
+        <button onclick="openModal('login-modal')" class="flex-1 py-2 rounded-full font-semibold text-sm text-slate-600 border border-outline-variant hover:bg-surface-container-high transition-all">Masuk</button>
+        <button onclick="openModal('register-modal')" class="flex-1 py-2 rounded-full font-semibold text-sm bg-primary text-on-primary hover:opacity-90 transition-all">Daftar</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="md:pt-[88px]">
+
+    <!-- Hero Tentang -->
+    <section class="relative bg-[#353232] text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div class="absolute top-8 left-16 w-64 h-64 rounded-full bg-[#EB6F2D] blur-3xl"></div>
+        <div class="absolute bottom-0 right-24 w-80 h-80 rounded-full bg-[#EB6F2D] blur-3xl"></div>
+      </div>
+      <div class="max-w-screen-xl mx-auto px-4 sm:px-8 py-20 sm:py-32 relative z-10 text-center">
+        <span class="inline-block py-1 px-4 rounded-full bg-[#EB6F2D]/30 text-[#FCEDE5] text-xs font-bold tracking-widest uppercase mb-6">Tentang Kami</span>
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tight">
+          Dibangun dengan<br/><span class="italic text-[#FCEDE5]">Cinta untuk Kata</span>
+        </h1>
+        <p class="text-white/70 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+          WLibra lahir dari keyakinan sederhana: setiap orang berhak mendapatkan akses ke pengetahuan terbaik dunia, kapan saja dan di mana saja.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sejarah -->
+    <section class="py-20 sm:py-28 bg-white">
+      <div class="max-w-screen-xl mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-4 block">Awal Mula</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-[#353232] mb-6 leading-tight">Dari Kamar Kos ke Ribuan Pembaca</h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+              Tahun 2021. Wilbert, seorang mahasiswa tingkat akhir di Palembang, frustrasi dengan satu masalah yang terasa sepele namun nyata: ia ingin membaca buku-buku bagus, tapi koleksi perpustakaan kampus terbatas, toko buku terdekat jauh, dan harga buku digital yang dijual platform besar terasa mahal untuk kantong mahasiswa.
+            </p>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+              Dari kamar kosnya yang sempit, ia mulai membangun prototipe pertama WLibra — sebuah halaman HTML sederhana yang memuat daftar buku yang ia kurasi sendiri dari berbagai sumber terpercaya. Tidak ada desain mewah. Tidak ada tim. Hanya satu laptop, koneksi internet yang kadang putus, dan keyakinan bahwa ini perlu ada.
+            </p>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Dalam tiga minggu pertama, teman-teman seangkatannya mulai menyebarkan linknya. Dalam sebulan, ada lebih dari 200 pengunjung unik setiap hari. Wilbert menyadari: ia bukan satu-satunya yang merasa kehausan akan literasi digital yang terjangkau dan terkurasi dengan baik.
+            </p>
+          </div>
+          <!-- Visual timeline kiri -->
+          <div class="relative flex flex-col gap-0 pl-8 border-l-2 border-[#E6E6E6]">
+            <div class="relative mb-10">
+              <div class="absolute -left-[2.65rem] top-1 w-5 h-5 rounded-full bg-[#353232] border-4 border-[#FFFFFF] shadow"></div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-1 block">Maret 2021</span>
+              <h4 class="font-serif text-xl font-bold text-[#353232] mb-1">Ide Pertama</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Wilbert menulis baris kode pertama WLibra di kamar kosnya, dipicu oleh frustrasi pribadi atas sulitnya mengakses buku berkualitas.</p>
+            </div>
+            <div class="relative mb-10">
+              <div class="absolute -left-[2.65rem] top-1 w-5 h-5 rounded-full bg-[#EB6F2D] border-4 border-[#FFFFFF] shadow"></div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-1 block">Juni 2021</span>
+              <h4 class="font-serif text-xl font-bold text-[#353232] mb-1">Versi Beta Diluncurkan</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Prototipe pertama dibagikan ke komunitas mahasiswa. Respons yang mengejutkan: ratusan pengguna aktif dalam hitungan hari tanpa satu pun iklan.</p>
+            </div>
+            <div class="relative mb-10">
+              <div class="absolute -left-[2.65rem] top-1 w-5 h-5 rounded-full bg-[#EB6F2D] border-4 border-[#FFFFFF] shadow"></div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-1 block">Januari 2022</span>
+              <h4 class="font-serif text-xl font-bold text-[#353232] mb-1">Wilbertlabs Berdiri</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Wilbert mendirikan Wilbertlabs sebagai entitas resmi di balik WLibra. Tim kecil mulai terbentuk: dua desainer, satu pengembang, satu kurator konten.</p>
+            </div>
+            <div class="relative mb-10">
+              <div class="absolute -left-[2.65rem] top-1 w-5 h-5 rounded-full bg-[#EB6F2D] border-4 border-[#FFFFFF] shadow"></div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-1 block">Agustus 2023</span>
+              <h4 class="font-serif text-xl font-bold text-[#353232] mb-1">10.000 Pengguna Aktif</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Pencapaian bersejarah: WLibra melampaui 10.000 pengguna aktif bulanan, dengan koleksi lebih dari 500 judul buku pilihan.</p>
+            </div>
+            <div class="relative">
+              <div class="absolute -left-[2.65rem] top-1 w-5 h-5 rounded-full bg-[#353232] border-4 border-[#FFFFFF] shadow"></div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-1 block">2024 — Sekarang</span>
+              <h4 class="font-serif text-xl font-bold text-[#353232] mb-1">Platform Generasi Baru</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">WLibra dirancang ulang sepenuhnya oleh Wilbertlabs — antarmuka baru, fitur reader, dashboard pembaca, dan kurikulum baca personal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Misi & Visi -->
+        <div class="grid md:grid-cols-2 gap-8 mb-24">
+          <div class="bg-[#353232] rounded-3xl p-8 sm:p-10 text-white">
+            <div class="w-12 h-12 rounded-2xl bg-[#EB6F2D] flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-white">visibility</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Visi</h3>
+            <p class="text-white/75 leading-relaxed">Menjadi perpustakaan digital paling terpercaya di Asia Tenggara — tempat di mana setiap pembaca, dari pelajar hingga profesional, dapat menemukan karya yang mengubah cara mereka memandang dunia.</p>
+          </div>
+          <div class="bg-surface-container-low rounded-3xl p-8 sm:p-10">
+            <div class="w-12 h-12 rounded-2xl bg-[#EB6F2D]/15 flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-[#EB6F2D]">flag</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#353232] mb-4">Misi</h3>
+            <p class="text-slate-600 leading-relaxed">Menghadirkan kurasi literatur berkualitas tinggi yang mudah diakses, dengan pengalaman membaca yang nyaman dan personal — membangun generasi Indonesia yang lebih literat, satu halaman dalam satu waktu.</p>
+          </div>
+        </div>
+
+        <!-- Statistik -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
+          <div class="text-center p-6 bg-surface-container-low rounded-2xl">
+            <div class="font-serif text-4xl sm:text-5xl font-extrabold text-[#353232] mb-2">25+</div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Judul Buku Pilihan</p>
+          </div>
+          <div class="text-center p-6 bg-surface-container-low rounded-2xl">
+            <div class="font-serif text-4xl sm:text-5xl font-extrabold text-[#EB6F2D] mb-2">10K+</div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Pembaca Aktif</p>
+          </div>
+          <div class="text-center p-6 bg-surface-container-low rounded-2xl">
+            <div class="font-serif text-4xl sm:text-5xl font-extrabold text-[#353232] mb-2">4.8</div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Rating Rata-Rata</p>
+          </div>
+          <div class="text-center p-6 bg-surface-container-low rounded-2xl">
+            <div class="font-serif text-4xl sm:text-5xl font-extrabold text-[#EB6F2D] mb-2">3+</div>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Tahun Beroperasi</p>
+          </div>
+        </div>
+
+        <!-- Tim -->
+        <div class="mb-24">
+          <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] mb-3 block">Di Balik Layar</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#353232]">Tim Wilbertlabs</h2>
+            <p class="text-slate-500 mt-3 max-w-xl mx-auto text-sm leading-relaxed">Satu visi yang dijalankan dengan tekun: menghadirkan ruang baca digital yang hangat, terkurasi, dan mudah diakses.</p>
+          </div>
+          <div class="flex justify-center">
+            <div class="bg-surface-container-low rounded-2xl p-6 text-center group hover:bg-[#353232] transition-all duration-300 max-w-sm w-full">
+              <div class="w-16 h-16 rounded-full bg-[#353232] group-hover:bg-[#EB6F2D] flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                <span class="font-serif text-2xl font-bold text-white">W</span>
+              </div>
+              <h4 class="font-headline font-medium text-[#353232] group-hover:text-white transition-colors mb-1">Wilbert</h4>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#EB6F2D] group-hover:text-[#FCEDE5] transition-colors mb-3">Founder &amp; CEO</p>
+              <p class="text-xs text-slate-500 group-hover:text-white/60 transition-colors leading-relaxed">Pembangun, pemikir, dan pembaca obsesif. Percaya bahwa satu buku bisa mengubah satu hidup.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-[#353232] rounded-3xl p-10 sm:p-16 text-center text-white">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Mulai Perjalanan Membaca Anda</h2>
+          <p class="text-white/70 max-w-lg mx-auto mb-8 leading-relaxed">Bergabunglah dengan ribuan pembaca yang sudah menemukan buku favorit mereka di WLibra. Gratis, terkurasi, dan selalu bertambah.</p>
+          <div class="flex flex-wrap gap-4 justify-center">
+            <button onclick="goTo('katalog')" class="px-8 py-4 bg-[#EB6F2D] text-white rounded-full font-bold text-base hover:bg-[#005a50] transition-all flex items-center gap-2">
+              Jelajahi Koleksi <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button id="hero-auth-cta" onclick="openModal('register-modal')" class="px-8 py-4 bg-white/10 text-white rounded-full font-bold text-base hover:bg-white/20 transition-all">
+              Daftar Gratis
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full py-10 sm:py-12 bg-white border-t border-[#E6E6E6] mb-16 md:mb-0">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="space-y-4">
+          <span class="text-lg font-headline font-medium">WLibra</span>
+          <p class="text-xs text-slate-500 leading-relaxed">The Digital Curator Archive. Menyediakan akses tanpa batas ke ribuan literasi pilihan untuk masa depan yang lebih cerdas.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h5 class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Tautan Cepat</h5>
+          <div class="flex flex-col gap-2">
+            <a onclick="goTo('tentang')" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors cursor-pointer">Tentang Kami</a>
+            <a href="pusat-bantuan.html" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors cursor-pointer">Pusat Bantuan</a>
+            <a href="kebijakan-privasi.html" class="text-xs uppercase text-slate-500 hover:text-[#353232] transition-colors cursor-pointer">Kebijakan Privasi</a>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between">
+          <div class="flex gap-4">
+            <a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-sm">language</span>
+            </a>
+            <a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-sm">mail</span>
+            </a>
+          </div>
+          <p class="text-xs text-slate-500 mt-8">© 2025 WLibra by Wilbertlabs.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="js/index.js"></script>
+<script src="js/login_register.js"></script>
+
+
+
+
+<!-- ===== MODAL TAMBAH BUKU ===== -->
+<!-- <div id="tambah-buku-modal" class="modal-overlay">
+  <div style="background:#FFFFFF; border-radius:24px; padding:32px; width:100%; max-width:520px; margin:16px; max-height:90vh; overflow-y:auto; position:relative;">
+    <button onclick="closeModal('tambah-buku-modal')" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border:none;background:#F6F6F6;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+      <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+    </button>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+      <div style="width:44px;height:44px;background:#EB6F2D;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+        <span class="material-symbols-outlined" style="color:white;font-size:22px;">add</span>
+      </div>
+      <div>
+        <h2 style="font-family:'Newsreader',serif;font-size:1.5rem;font-weight:800;color:#353232;margin:0;">Tambah Buku Baru</h2>
+        <p style="font-size:12px;color:#797979;margin:2px 0 0;">Jumlah per kategori akan otomatis diperbarui</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:16px;">
+      <div>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Judul Buku *</label>
+        <input id="tb-judul" type="text" placeholder="Masukkan judul buku..." style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;"/>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Penulis *</label>
+        <input id="tb-penulis" type="text" placeholder="Nama penulis..." style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;"/>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Kategori / Genre *</label>
+        <select id="tb-genre" style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;appearance:none;cursor:pointer;">
+          <option value="">-- Pilih Kategori --</option>
+          <option value="Fiksi">Fiksi</option>
+          <option value="Non-Fiksi">Non-Fiksi</option>
+          <option value="Teknologi">Sains &amp; Teknologi</option>
+          <option value="Sejarah">Sejarah</option>
+          <option value="Bisnis">Bisnis</option>
+          <option value="Seni">Seni &amp; Budaya</option>
+          <option value="Psikologi">Psikologi</option>
+          <option value="Filsafat">Filsafat</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Tahun Terbit</label>
+          <input id="tb-tahun" type="number" placeholder="2024" min="1900" max="2099" style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;"/>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Jumlah Halaman</label>
+          <input id="tb-halaman" type="number" placeholder="250" min="1" style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;"/>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#797979;display:block;margin-bottom:6px;">Deskripsi Singkat</label>
+        <textarea id="tb-desc" rows="3" placeholder="Ringkasan singkat isi buku..." style="width:100%;background:#F6F6F6;border:none;border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;color:#353232;outline:none;box-sizing:border-box;resize:none;"></textarea>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:24px;">
+      <button onclick="closeModal('tambah-buku-modal')" style="flex:1;padding:14px;background:#F6F6F6;color:#353232;border:none;border-radius:100px;font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;cursor:pointer;">Batal</button>
+      <button onclick="tambahBuku()" style="flex:2;padding:14px;background:#EB6F2D;color:white;border:none;border-radius:100px;font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span> Tambah ke Koleksi
+      </button>
+    </div>
+  </div>
+</div> -->
+
+<!-- ===== FLOATING TAMBAH BUKU BUTTON ===== -->
+<!-- <button onclick="openModal('tambah-buku-modal')" id="fab-tambah-buku"
+  style="position:fixed;bottom:24px;right:24px;z-index:150;background:#EB6F2D;color:white;border:none;border-radius:100px;padding:14px 22px;font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(0,107,95,0.4);transition:all 0.2s ease;"
+  onmouseover="this.style.transform='scale(1.05) translateY(-2px)'"
+  onmouseout="this.style.transform='scale(1) translateY(0)'">
+  <span class="material-symbols-outlined" style="font-size:20px;">add</span>
+  <span>Tambah Buku</span>
+</button> -->
+
+
 </body>
 </html>
